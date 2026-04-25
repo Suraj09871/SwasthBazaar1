@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - SwasthBazaar</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .privacy-policy-section {
+            padding: 40px 0;
+        }
+        
+        .privacy-policy-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--color-surface);
+            border-radius: var(--border-radius-md);
+            box-shadow: var(--box-shadow-sm);
+            padding: 40px;
+        }
+        
+        .privacy-policy-header {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .privacy-policy-header h1 {
+            color: var(--color-primary-dark);
+            font-family: var(--font-heading);
+            margin-bottom: 10px;
+        }
+        
+        .privacy-policy-header p {
+            color: var(--color-text-light);
+        }
+        
+        .privacy-policy-content h2 {
+            color: var(--color-primary-dark);
+            font-family: var(--font-heading);
+            margin: 30px 0 15px;
+            font-size: 1.5rem;
+        }
+        
+        .privacy-policy-content h3 {
+            color: var(--color-primary);
+            font-family: var(--font-heading);
+            margin: 20px 0 10px;
+            font-size: 1.2rem;
+        }
+        
+        .privacy-policy-content p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .privacy-policy-content ul, 
+        .privacy-policy-content ol {
+            margin-bottom: 15px;
+            padding-left: 20px;
+        }
+        
+        .privacy-policy-content li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+        
+        .privacy-policy-content a {
+            color: var(--color-primary);
+            text-decoration: underline;
+        }
+        
+        .privacy-policy-content a:hover {
+            color: var(--color-primary-dark);
+        }
+        
+        .privacy-policy-content .highlight {
+            background-color: var(--color-primary-light);
+            padding: 15px;
+            border-radius: var(--border-radius-sm);
+            margin: 20px 0;
+        }
+        
+        .privacy-policy-content .highlight p {
+            margin-bottom: 0;
+        }
+        
+        .privacy-policy-footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--color-border);
+            text-align: center;
+            color: var(--color-text-light);
+            font-size: 0.9rem;
+        }
+        
+        .privacy-policy-toc {
+            background-color: var(--color-background);
+            padding: 20px;
+            border-radius: var(--border-radius-sm);
+            margin-bottom: 30px;
+        }
+        
+        .privacy-policy-toc h3 {
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        
+        .privacy-policy-toc ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .privacy-policy-toc li {
+            margin-bottom: 10px;
+        }
+        
+        .privacy-policy-toc a {
+            text-decoration: none;
+            color: var(--color-primary);
+            transition: all var(--transition-speed) ease;
+        }
+        
+        .privacy-policy-toc a:hover {
+            color: var(--color-primary-dark);
+            padding-left: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .privacy-policy-container {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="top-header">
+        <div class="container">
+            <div class="top-header-content">
+                <div class="top-header-contact">
+                    <a href="tel:+911234567890"><i class="fas fa-phone-alt"></i> +91 1234567890</a>
+                    <a href="mailto:support@swasthbazaar.com"><i class="fas fa-envelope"></i> support@swasthbazaar.com</a>
+                </div>
+                <div class="top-header-links">
+                    <a href="health-tips.html"><i class="fas fa-notes-medical"></i> Health Tips</a>
+                    <a href="doctor-consultation.html"><i class="fas fa-user-md"></i> Consult Doctor</a>
+                    <a href="health-checkup.html"><i class="fas fa-heartbeat"></i> Health Checkup</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <nav>
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="40" height="40" rx="8" fill="#0077BE"/>
+                        <path d="M20 8C13.373 8 8 13.373 8 20C8 26.627 13.373 32 20 32C26.627 32 32 26.627 32 20C32 13.373 26.627 8 20 8ZM25 21H21V25H19V21H15V19H19V15H21V19H25V21Z" fill="white"/>
+                    </svg>
+                    <h1>SwasthBazaar</h1>
+                </div>
+                <div class="search-bar">
+                    <form action="search-results.html" method="get">
+                        <input type="text" name="query" placeholder="Search for medical equipment...">
+                        <button type="submit"><i class="fas fa-search"></i></button>
+                    </form>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="cart.html" id="cart-link"><i class="fas fa-shopping-cart"></i><span id="cart-count">0</span></a></li>
+                    <li class="account-dropdown">
+                        <a href="javascript:void(0);" class="account-link"><i class="fas fa-user-circle"></i> My Account <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="account.html"><i class="fas fa-user"></i> Profile</a>
+                            <a href="order-history.html"><i class="fas fa-history"></i> Order History</a>
+                            <a href="wishlist.html"><i class="fas fa-heart"></i> Wishlist</a>
+                            <a href="track-order.html"><i class="fas fa-truck"></i> Track Order</a>
+                            <a href="edit-profile.html"><i class="fas fa-user-edit"></i> Edit Profile</a>
+                            <a href="return-policy.html"><i class="fas fa-undo"></i> Return Policy</a>
+                            <a href="terms.html"><i class="fas fa-file-contract"></i> Terms & Conditions</a>
+                            <a href="privacy-policy.html" class="active"><i class="fas fa-shield-alt"></i> Privacy Policy</a>
+                            <a href="help.html"><i class="fas fa-question-circle"></i> Need Help?</a>
+                            <div class="dropdown-divider"></div>
+                            <a href="login.html" class="login-btn"><i class="fas fa-sign-in-alt"></i> Login</a>
+                            <a href="signup.html" class="signup-btn"><i class="fas fa-user-plus"></i> Sign Up</a>
+                        </div>
+                    </li>
+                </ul>
+                <div class="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main>
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> / <span>Privacy Policy</span>
+        </div>
+        
+        <section class="privacy-policy-section">
+            <div class="privacy-policy-container">
+                <div class="privacy-policy-header">
+                    <h1>Privacy Policy</h1>
+                    <p>Last Updated: May 15, 2023</p>
+                </div>
+                
+                <div class="privacy-policy-content">
+                    <div class="privacy-policy-toc">
+                        <h3>Table of Contents</h3>
+                        <ul>
+                            <li><a href="#introduction">1. Introduction</a></li>
+                            <li><a href="#information-we-collect">2. Information We Collect</a></li>
+                            <li><a href="#how-we-use-information">3. How We Use Your Information</a></li>
+                            <li><a href="#information-sharing">4. Information Sharing and Disclosure</a></li>
+                            <li><a href="#data-security">5. Data Security</a></li>
+                            <li><a href="#your-rights">6. Your Rights and Choices</a></li>
+                            <li><a href="#cookies">7. Cookies and Similar Technologies</a></li>
+                            <li><a href="#children-privacy">8. Children's Privacy</a></li>
+                            <li><a href="#international-transfers">9. International Data Transfers</a></li>
+                            <li><a href="#changes">10. Changes to This Privacy Policy</a></li>
+                            <li><a href="#contact-us">11. Contact Us</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div id="introduction">
+                        <h2>1. Introduction</h2>
+                        <p>Welcome to SwasthBazaar. We respect your privacy and are committed to protecting your personal data. This privacy policy will inform you about how we look after your personal data when you visit our website and tell you about your privacy rights and how the law protects you.</p>
+                        <p>This privacy policy applies to all users of our website, mobile applications, and services. By using SwasthBazaar, you consent to the data practices described in this policy.</p>
+                    </div>
+                    
+                    <div id="information-we-collect">
+                        <h2>2. Information We Collect</h2>
+                        
+                        <h3>2.1 Personal Information</h3>
+                        <p>We may collect the following types of personal information:</p>
+                        <ul>
+                            <li><strong>Identity Data:</strong> First name, last name, username or similar identifier, title, date of birth, and gender.</li>
+                            <li><strong>Contact Data:</strong> Billing address, delivery address, email address, and telephone numbers.</li>
+                            <li><strong>Financial Data:</strong> Payment card details (processed securely through our payment processors).</li>
+                            <li><strong>Transaction Data:</strong> Details about payments to and from you and other details of products and services you have purchased from us.</li>
+                            <li><strong>Profile Data:</strong> Your username and password, purchases or orders made by you, your interests, preferences, feedback, and survey responses.</li>
+                            <li><strong>Health Data:</strong> Information related to your health when you use our doctor consultation or health checkup services.</li>
+                        </ul>
+                        
+                        <h3>2.2 Automatically Collected Information</h3>
+                        <p>When you visit our website or use our mobile applications, we may automatically collect certain information, including:</p>
+                        <ul>
+                            <li><strong>Technical Data:</strong> Internet protocol (IP) address, your login data, browser type and version, time zone setting and location, browser plug-in types and versions, operating system and platform, and other technology on the devices you use to access our website.</li>
+                            <li><strong>Usage Data:</strong> Information about how you use our website, products, and services.</li>
+                        </ul>
+                    </div>
+                    
+                    <div id="how-we-use-information">
+                        <h2>3. How We Use Your Information</h2>
+                        <p>We use your personal information for the following purposes:</p>
+                        <ul>
+                            <li>To register you as a new customer</li>
+                            <li>To process and deliver your orders</li>
+                            <li>To manage our relationship with you</li>
+                            <li>To enable you to participate in features of our services</li>
+                            <li>To administer and protect our business and website</li>
+                            <li>To deliver relevant website content and advertisements to you</li>
+                            <li>To use data analytics to improve our website, products/services, marketing, customer relationships, and experiences</li>
+                            <li>To make suggestions and recommendations to you about goods or services that may be of interest to you</li>
+                        </ul>
+                        
+                        <div class="highlight">
+                            <p><strong>Note:</strong> We will only use your personal information for the purposes for which we collected it, unless we reasonably consider that we need to use it for another reason and that reason is compatible with the original purpose.</p>
+                        </div>
+                    </div>
+                    
+                    <div id="information-sharing">
+                        <h2>4. Information Sharing and Disclosure</h2>
+                        <p>We may share your personal information with:</p>
+                        <ul>
+                            <li><strong>Service Providers:</strong> We may share your information with third-party service providers who perform services on our behalf, such as payment processing, data analysis, email delivery, hosting services, customer service, and marketing assistance.</li>
+                            <li><strong>Business Partners:</strong> We may share your information with our business partners to offer you certain products, services, or promotions.</li>
+                            <li><strong>Healthcare Providers:</strong> If you use our doctor consultation or health checkup services, we may share your information with healthcare providers to facilitate these services.</li>
+                            <li><strong>Legal Requirements:</strong> We may disclose your information if required to do so by law or in response to valid requests by public authorities (e.g., a court or a government agency).</li>
+                            <li><strong>Business Transfers:</strong> In the event of a merger, acquisition, or asset sale, your personal information may be transferred as a business asset.</li>
+                        </ul>
+                    </div>
+                    
+                    <div id="data-security">
+                        <h2>5. Data Security</h2>
+                        <p>We have implemented appropriate security measures to prevent your personal information from being accidentally lost, used, or accessed in an unauthorized way, altered, or disclosed. In addition, we limit access to your personal information to those employees, agents, contractors, and other third parties who have a business need to know.</p>
+                        <p>We have procedures in place to deal with any suspected personal data breach and will notify you and any applicable regulator of a breach where we are legally required to do so.</p>
+                    </div>
+                    
+                    <div id="your-rights">
+                        <h2>6. Your Rights and Choices</h2>
+                        <p>You have the right to:</p>
+                        <ul>
+                            <li><strong>Access:</strong> You can request access to your personal information.</li>
+                            <li><strong>Correction:</strong> You can request correction of your personal information.</li>
+                            <li><strong>Erasure:</strong> You can request erasure of your personal information in certain circumstances.</li>
+                            <li><strong>Restriction:</strong> You can request restriction of processing of your personal information.</li>
+                            <li><strong>Data Portability:</strong> You can request the transfer of your personal information to you or to a third party.</li>
+                            <li><strong>Objection:</strong> You can object to processing of your personal information in certain circumstances.</li>
+                            <li><strong>Withdraw Consent:</strong> You can withdraw consent at any time where we are relying on consent to process your personal information.</li>
+                        </ul>
+                        <p>To exercise any of these rights, please contact us using the details provided in the "Contact Us" section.</p>
+                    </div>
+                    
+                    <div id="cookies">
+                        <h2>7. Cookies and Similar Technologies</h2>
+                        <p>We use cookies and similar tracking technologies to track the activity on our website and hold certain information. Cookies are files with a small amount of data which may include an anonymous unique identifier.</p>
+                        <p>You can instruct your browser to refuse all cookies or to indicate when a cookie is being sent. However, if you do not accept cookies, you may not be able to use some portions of our website.</p>
+                        <p>We use the following types of cookies:</p>
+                        <ul>
+                            <li><strong>Essential Cookies:</strong> These cookies are necessary for the website to function properly.</li>
+                            <li><strong>Functionality Cookies:</strong> These cookies allow us to remember choices you make and provide enhanced features.</li>
+                            <li><strong>Analytics Cookies:</strong> These cookies help us understand how visitors interact with our website.</li>
+                            <li><strong>Advertising Cookies:</strong> These cookies are used to deliver advertisements more relevant to you and your interests.</li>
+                        </ul>
+                    </div>
+                    
+                    <div id="children-privacy">
+                        <h2>8. Children's Privacy</h2>
+                        <p>Our website is not intended for children under the age of 13. We do not knowingly collect personal information from children under 13. If you are a parent or guardian and you are aware that your child has provided us with personal information, please contact us so that we can take necessary actions.</p>
+                    </div>
+                    
+                    <div id="international-transfers">
+                        <h2>9. International Data Transfers</h2>
+                        <p>Your information may be transferred to — and maintained on — computers located outside of your state, province, country, or other governmental jurisdiction where the data protection laws may differ from those of your jurisdiction.</p>
+                        <p>If you are located outside India and choose to provide information to us, please note that we transfer the information, including personal information, to India and process it there.</p>
+                        <p>Your consent to this Privacy Policy followed by your submission of such information represents your agreement to that transfer.</p>
+                    </div>
+                    
+                    <div id="changes">
+                        <h2>10. Changes to This Privacy Policy</h2>
+                        <p>We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the "Last Updated" date at the top of this Privacy Policy.</p>
+                        <p>You are advised to review this Privacy Policy periodically for any changes. Changes to this Privacy Policy are effective when they are posted on this page.</p>
+                    </div>
+                    
+                    <div id="contact-us">
+                        <h2>11. Contact Us</h2>
+                        <p>If you have any questions about this Privacy Policy, please contact us:</p>
+                        <ul>
+                            <li>By email: privacy@swasthbazaar.com</li>
+                            <li>By phone: +91 1234567890</li>
+                            <li>By mail: 123 Medical Plaza, New Delhi, India</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="privacy-policy-footer">
+                    <p>© 2023 SwasthBazaar. All rights reserved.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer>
+    <div class="footer-container">
+        <div class="footer-section">
+            <h3>About SwasthBazaar</h3>
+            <p>Your trusted source for high-quality medical equipment with fast delivery and expert support.</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="doctor-consultation.html">Doctor Consultation</a></li>
+                <li><a href="health-checkup.html">Health Checkup</a></li>
+                <li><a href="fast-delivery.html">Fast Delivery</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h3>Customer Service</h3>
+            <ul>
+                <li><a href="account.html">My Account</a></li>
+                <li><a href="order-history.html">Order History</a></li>
+                <li><a href="track-order.html">Track Order</a></li>
+                <li><a href="wishlist.html">Wishlist</a></li>
+                <li><a href="return-policy.html">Return Policy</a></li>
+                <li><a href="terms.html">Terms & Conditions</a></li>
+                <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                <li><a href="help.html">Need Help?</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h3>Contact Us</h3>
+            <p><i class="fas fa-map-marker-alt"></i> 123 Medical Plaza, New Delhi, India</p>
+            <p><i class="fas fa-phone"></i> +91 1234567890</p>
+            <p><i class="fas fa-envelope"></i> support@swasthbazaar.com</p>
+            <div class="payment-methods">
+                <i class="fab fa-cc-visa"></i>
+                <i class="fab fa-cc-mastercard"></i>
+                <i class="fab fa-cc-amex"></i>
+                <i class="fab fa-cc-paypal"></i>
+                <i class="fas fa-wallet"></i>
+                <i class="fas fa-money-bill-wave"></i>
+            </div>
+            <p class="secure-payment">
+                <i class="fas fa-lock"></i> 100% Secure Payments
+            </p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2023 SwasthBazaar. All rights reserved.</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

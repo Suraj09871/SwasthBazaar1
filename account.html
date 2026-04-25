@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account - SwasthBazaar</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .account-section { padding: 40px 0; }
+        .account-container { display: flex; flex-wrap: wrap; gap: 30px; }
+        .account-sidebar { flex: 1; min-width: 250px; max-width: 300px; background: var(--color-surface); border-radius: var(--border-radius-md); box-shadow: var(--box-shadow-sm); padding: 25px; align-self: flex-start; position: sticky; top: 100px; }
+        .account-content { flex: 3; min-width: 300px; }
+        .user-info { display: flex; align-items: center; margin-bottom: 25px; padding-bottom: 20px; border-bottom: 1px solid var(--color-border); }
+        .user-avatar { width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, var(--color-primary), var(--color-accent)); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 600; margin-right: 15px; }
+        .user-details h3 { margin: 0 0 5px; font-weight: 600; }
+        .user-details p { margin: 0; color: var(--color-text-light); font-size: 0.9rem; }
+        .account-menu { list-style: none; padding: 0; margin: 0; }
+        .account-menu li a { display: flex; align-items: center; padding: 12px 15px; border-radius: var(--border-radius-sm); color: var(--color-text); transition: all 0.3s; }
+        .account-menu li a:hover { background: rgba(25,118,210,0.05); color: var(--color-primary); }
+        .account-menu li a.active { background: var(--color-primary); color: white; }
+        .account-menu li a i { margin-right: 10px; width: 20px; text-align: center; }
+        .account-card { background: var(--color-surface); border-radius: var(--border-radius-md); box-shadow: var(--box-shadow-sm); padding: 25px; margin-bottom: 25px; }
+        .account-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid var(--color-border); }
+        .account-card-header h3 { margin: 0; font-weight: 600; color: var(--color-primary-dark); }
+        .profile-info { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+        .info-group { margin-bottom: 10px; }
+        .info-group label { display: block; margin-bottom: 5px; color: var(--color-text-light); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; }
+        .info-group p { margin: 0; font-weight: 500; font-size: 1rem; }
+        .edit-btn { padding: 8px 18px; font-size: 0.85rem; background: var(--color-primary); color: white; border: none; border-radius: var(--border-radius-sm); cursor: pointer; transition: all 0.3s; }
+        .edit-btn:hover { background: var(--color-primary-dark); }
+        .profile-edit-form { display: none; }
+        .profile-edit-form.active { display: block; }
+        .profile-view.hidden { display: none; }
+        .profile-edit-form .form-group { margin-bottom: 16px; }
+        .profile-edit-form .form-group label { display: block; margin-bottom: 6px; font-weight: 500; color: var(--color-text); }
+        .profile-edit-form .form-group input, .profile-edit-form .form-group select {
+            width: 100%; padding: 10px 14px; border: 1px solid var(--color-border); border-radius: var(--border-radius-sm); font-size: 0.95rem; transition: all 0.3s; box-sizing: border-box;
+        }
+        .profile-edit-form .form-group input:focus { border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(0,119,190,0.1); outline: none; }
+        .profile-edit-form .form-row { display: flex; gap: 15px; }
+        .profile-edit-form .form-row .form-group { flex: 1; }
+        .profile-edit-form .btn-group { display: flex; gap: 12px; margin-top: 20px; }
+        .save-btn { padding: 12px 30px; background: linear-gradient(135deg, var(--color-primary), var(--color-accent)); color: white; border: none; border-radius: var(--border-radius-sm); font-weight: 600; cursor: pointer; transition: all 0.3s; }
+        .save-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,119,190,0.3); }
+        .cancel-btn { padding: 12px 30px; background: var(--color-background); color: var(--color-text); border: 1px solid var(--color-border); border-radius: var(--border-radius-sm); font-weight: 500; cursor: pointer; }
+        .not-logged-in { text-align: center; padding: 60px 20px; }
+        .not-logged-in i { font-size: 4rem; color: var(--color-primary); margin-bottom: 20px; }
+        .not-logged-in h2 { margin-bottom: 10px; }
+        .not-logged-in p { color: var(--color-text-light); margin-bottom: 25px; }
+        .success-msg { background: rgba(46,125,50,0.1); color: #2e7d32; padding: 12px 18px; border-radius: var(--border-radius-sm); margin-bottom: 20px; display: none; align-items: center; gap: 8px; }
+        .success-msg.show { display: flex; }
+        @media (max-width: 768px) {
+            .account-sidebar { position: static; max-width: 100%; }
+            .user-info { flex-direction: column; text-align: center; }
+            .user-avatar { margin-right: 0; margin-bottom: 10px; }
+            .profile-edit-form .form-row { flex-direction: column; gap: 0; }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="top-header"><div class="container"><div class="top-header-content">
+        <div class="top-header-contact">
+            <a href="tel:+911234567890"><i class="fas fa-phone-alt"></i> +91 1234567890</a>
+            <a href="mailto:support@swasthbazaar.com"><i class="fas fa-envelope"></i> support@swasthbazaar.com</a>
+        </div>
+        <div class="top-header-links">
+            <a href="health-tips.html"><i class="fas fa-notes-medical"></i> Health Tips</a>
+            <a href="doctor-consultation.html"><i class="fas fa-user-md"></i> Consult Doctor</a>
+            <a href="health-checkup.html"><i class="fas fa-heartbeat"></i> Health Checkup</a>
+        </div>
+    </div></div></div>
+    <nav><div class="container"><div class="nav-content">
+        <a href="index.html" class="logo">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="8" fill="#0077BE"/><path d="M20 8C13.373 8 8 13.373 8 20C8 26.627 13.373 32 20 32C26.627 32 32 26.627 32 20C32 13.373 26.627 8 20 8ZM25 21H21V25H19V21H15V19H19V15H21V19H25V21Z" fill="white"/></svg>
+            <h1>SwasthBazaar</h1>
+        </a>
+        <div class="search-bar"><form action="search-results.html" method="get"><input type="text" name="query" placeholder="Search for medical equipment..."><button type="submit"><i class="fas fa-search"></i></button></form></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="cart.html" id="cart-link"><i class="fas fa-shopping-cart"></i><span id="cart-count">0</span></a></li>
+            <li class="account-dropdown">
+                <a href="javascript:void(0);" class="account-link active"><i class="fas fa-user-circle"></i> My Account <i class="fas fa-chevron-down"></i></a>
+                <div class="dropdown-menu">
+                    <a href="account.html"><i class="fas fa-user"></i> Profile</a>
+                    <a href="order-history.html"><i class="fas fa-history"></i> Order History</a>
+                    <a href="wishlist.html"><i class="fas fa-heart"></i> Wishlist</a>
+                    <div class="dropdown-divider"></div>
+                    <a href="login.html" class="login-btn"><i class="fas fa-sign-in-alt"></i> Login</a>
+                    <a href="signup.html" class="signup-btn"><i class="fas fa-user-plus"></i> Sign Up</a>
+                </div>
+            </li>
+        </ul>
+        <div class="mobile-menu-toggle"><i class="fas fa-bars"></i></div>
+    </div></div></nav>
+</header>
+
+<main>
+    <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> / <span>My Account</span></div>
+
+        <!-- Not logged in state -->
+        <div id="not-logged-in" class="not-logged-in" style="display:none;">
+            <i class="fas fa-user-lock"></i>
+            <h2>Please Login to View Your Account</h2>
+            <p>You need to be logged in to access your profile, orders, and settings.</p>
+            <a href="login.html" class="button" style="margin-right:10px;"><i class="fas fa-sign-in-alt"></i> Login</a>
+            <a href="signup.html" class="button-outline"><i class="fas fa-user-plus"></i> Sign Up</a>
+        </div>
+
+        <!-- Logged in state -->
+        <section class="account-section" id="account-section" style="display:none;">
+            <div class="account-container">
+                <div class="account-sidebar">
+                    <div class="user-info">
+                        <div class="user-avatar" id="sidebar-avatar">U</div>
+                        <div class="user-details">
+                            <h3 id="sidebar-name">User</h3>
+                            <p id="sidebar-email">user@example.com</p>
+                        </div>
+                    </div>
+                    <ul class="account-menu">
+                        <li><a href="account.html" class="active"><i class="fas fa-user"></i> Profile</a></li>
+                        <li><a href="order-history.html"><i class="fas fa-history"></i> Order History</a></li>
+                        <li><a href="wishlist.html"><i class="fas fa-heart"></i> Wishlist</a></li>
+                        <li><a href="help.html"><i class="fas fa-question-circle"></i> Need Help?</a></li>
+                        <li><a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                    </ul>
+                </div>
+
+                <div class="account-content">
+                    <div class="success-msg" id="success-msg"><i class="fas fa-check-circle"></i> <span>Profile updated successfully!</span></div>
+
+                    <div class="account-card">
+                        <div class="account-card-header">
+                            <h3>Personal Information</h3>
+                            <button class="edit-btn" id="edit-profile-btn"><i class="fas fa-pencil-alt"></i> Edit</button>
+                        </div>
+
+                        <!-- View Mode -->
+                        <div class="profile-info profile-view" id="profile-view">
+                            <div class="info-group"><label>Full Name</label><p id="view-name">—</p></div>
+                            <div class="info-group"><label>Email Address</label><p id="view-email">—</p></div>
+                            <div class="info-group"><label>Phone Number</label><p id="view-phone">—</p></div>
+                            <div class="info-group"><label>Date of Birth</label><p id="view-dob">—</p></div>
+                            <div class="info-group"><label>Gender</label><p id="view-gender">—</p></div>
+                            <div class="info-group"><label>Login Method</label><p id="view-provider">Email</p></div>
+                        </div>
+
+                        <!-- Edit Mode -->
+                        <form class="profile-edit-form" id="profile-edit-form">
+                            <div class="form-row">
+                                <div class="form-group"><label for="edit-fname">First Name</label><input type="text" id="edit-fname" required></div>
+                                <div class="form-group"><label for="edit-lname">Last Name</label><input type="text" id="edit-lname" required></div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group"><label for="edit-email">Email</label><input type="email" id="edit-email" required></div>
+                                <div class="form-group"><label for="edit-phone">Phone</label><input type="tel" id="edit-phone" pattern="[0-9]{10}" placeholder="10-digit number"></div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group"><label for="edit-dob">Date of Birth</label><input type="date" id="edit-dob"></div>
+                                <div class="form-group"><label for="edit-gender">Gender</label>
+                                    <select id="edit-gender"><option value="">Select</option><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option></select>
+                                </div>
+                            </div>
+                            <div class="btn-group">
+                                <button type="submit" class="save-btn"><i class="fas fa-save"></i> Save Changes</button>
+                                <button type="button" class="cancel-btn" id="cancel-edit-btn">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer>
+    <div class="footer-container">
+        <div class="footer-section"><h3>About SwasthBazaar</h3><p>Your trusted source for high-quality medical equipment.</p><div class="social-icons"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a></div></div>
+        <div class="footer-section"><h3>Quick Links</h3><ul><li><a href="index.html">Home</a></li><li><a href="products.html">Products</a></li><li><a href="doctor-consultation.html">Doctor Consultation</a></li></ul></div>
+        <div class="footer-section"><h3>Customer Service</h3><ul><li><a href="account.html">My Account</a></li><li><a href="order-history.html">Order History</a></li><li><a href="help.html">Need Help?</a></li></ul></div>
+        <div class="footer-section"><h3>Contact Us</h3><p><i class="fas fa-map-marker-alt"></i> 123 Medical Plaza, New Delhi</p><p><i class="fas fa-phone"></i> +91 1234567890</p><p><i class="fas fa-envelope"></i> support@swasthbazaar.com</p></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2025 SwasthBazaar. All rights reserved.</p></div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const user = JSON.parse(localStorage.getItem('user'));
+    const token = localStorage.getItem('token');
+
+    if (!user || !token) {
+        document.getElementById('not-logged-in').style.display = 'block';
+        document.getElementById('account-section').style.display = 'none';
+        return;
+    }
+
+    document.getElementById('not-logged-in').style.display = 'none';
+    document.getElementById('account-section').style.display = 'block';
+
+    // Load profile data
+    const profile = JSON.parse(localStorage.getItem('profile')) || {};
+    const fullName = user.name || profile.name || 'User';
+    const nameParts = fullName.split(' ');
+    const firstName = nameParts[0] || '';
+    const lastName = nameParts.slice(1).join(' ') || '';
+    const email = user.email || profile.email || '';
+    const phone = user.phone || profile.phone || '';
+    const dob = profile.dob || '';
+    const gender = profile.gender || '';
+    const provider = user.provider || 'email';
+
+    // Sidebar
+    document.getElementById('sidebar-avatar').textContent = fullName.split(' ').map(n => n[0]).join('').toUpperCase().slice(0,2);
+    document.getElementById('sidebar-name').textContent = fullName;
+    document.getElementById('sidebar-email').textContent = email;
+
+    // View
+    document.getElementById('view-name').textContent = fullName;
+    document.getElementById('view-email').textContent = email;
+    document.getElementById('view-phone').textContent = phone || 'Not set';
+    document.getElementById('view-dob').textContent = dob ? new Date(dob).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Not set';
+    document.getElementById('view-gender').textContent = gender || 'Not set';
+    document.getElementById('view-provider').textContent = provider === 'google' ? '🔵 Google' : provider === 'facebook' ? '🔵 Facebook' : '📧 Email';
+
+    // Edit form
+    document.getElementById('edit-fname').value = firstName;
+    document.getElementById('edit-lname').value = lastName;
+    document.getElementById('edit-email').value = email;
+    document.getElementById('edit-phone').value = phone;
+    document.getElementById('edit-dob').value = dob;
+    document.getElementById('edit-gender').value = gender;
+
+    // Toggle edit
+    document.getElementById('edit-profile-btn').addEventListener('click', () => {
+        document.getElementById('profile-view').classList.add('hidden');
+        document.getElementById('profile-edit-form').classList.add('active');
+        document.getElementById('edit-profile-btn').style.display = 'none';
+    });
+
+    document.getElementById('cancel-edit-btn').addEventListener('click', () => {
+        document.getElementById('profile-view').classList.remove('hidden');
+        document.getElementById('profile-edit-form').classList.remove('active');
+        document.getElementById('edit-profile-btn').style.display = '';
+    });
+
+    // Save profile
+    document.getElementById('profile-edit-form').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const updatedName = document.getElementById('edit-fname').value + ' ' + document.getElementById('edit-lname').value;
+        const updatedEmail = document.getElementById('edit-email').value;
+        const updatedPhone = document.getElementById('edit-phone').value;
+        const updatedDob = document.getElementById('edit-dob').value;
+        const updatedGender = document.getElementById('edit-gender').value;
+
+        // Save to localStorage
+        const updatedUser = { ...user, name: updatedName.trim(), email: updatedEmail, phone: updatedPhone };
+        localStorage.setItem('user', JSON.stringify(updatedUser));
+        localStorage.setItem('profile', JSON.stringify({ name: updatedName.trim(), email: updatedEmail, phone: updatedPhone, dob: updatedDob, gender: updatedGender }));
+
+        // Try API
+        try {
+            await fetch('/api/auth/profile', {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+                body: JSON.stringify({ firstName: document.getElementById('edit-fname').value, lastName: document.getElementById('edit-lname').value, phone: updatedPhone })
+            });
+        } catch {}
+
+        // Update view
+        document.getElementById('sidebar-avatar').textContent = updatedName.split(' ').map(n => n[0]).join('').toUpperCase().slice(0,2);
+        document.getElementById('sidebar-name').textContent = updatedName;
+        document.getElementById('sidebar-email').textContent = updatedEmail;
+        document.getElementById('view-name').textContent = updatedName;
+        document.getElementById('view-email').textContent = updatedEmail;
+        document.getElementById('view-phone').textContent = updatedPhone || 'Not set';
+        document.getElementById('view-dob').textContent = updatedDob ? new Date(updatedDob).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Not set';
+        document.getElementById('view-gender').textContent = updatedGender || 'Not set';
+
+        // Toggle back
+        document.getElementById('profile-view').classList.remove('hidden');
+        document.getElementById('profile-edit-form').classList.remove('active');
+        document.getElementById('edit-profile-btn').style.display = '';
+
+        // Success message
+        const msg = document.getElementById('success-msg');
+        msg.classList.add('show');
+        setTimeout(() => msg.classList.remove('show'), 3000);
+    });
+
+    // Logout
+    document.getElementById('logout-btn').addEventListener('click', function(e) {
+        e.preventDefault();
+        localStorage.removeItem('user');
+        localStorage.removeItem('token');
+        localStorage.removeItem('profile');
+        window.location.href = 'login.html';
+    });
+});
+</script>
+</body>
+</html>

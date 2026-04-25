@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - SwasthBazaar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<!-- LOGIN GATE -->
+<div id="admin-login" class="admin-login-overlay">
+    <div class="admin-login-card">
+        <div class="admin-login-logo"><i class="fas fa-shield-alt"></i></div>
+        <h2>Admin Panel</h2>
+        <p>SwasthBazaar Management Console</p>
+        <div class="admin-alert" id="login-alert"></div>
+        <form id="admin-login-form">
+            <div class="admin-field"><label>Email</label><input type="email" id="admin-email" placeholder="admin@swasthbazaar.com" required></div>
+            <div class="admin-field"><label>Password</label><input type="password" id="admin-password" placeholder="Enter password" required></div>
+            <button type="submit" class="admin-btn primary full" id="login-btn"><i class="fas fa-sign-in-alt"></i> Sign In</button>
+        </form>
+        <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Store</a>
+    </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="admin-dashboard" style="display:none;">
+    <nav class="admin-sidebar">
+        <div class="sidebar-logo"><i class="fas fa-heartbeat"></i><span>SwasthBazaar</span><small>Admin Panel</small></div>
+        <ul class="sidebar-menu">
+            <li><a href="#" class="active" data-section="dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li><a href="#" data-section="users"><i class="fas fa-users"></i> Users</a></li>
+            <li><a href="#" data-section="products"><i class="fas fa-box"></i> Products</a></li>
+            <li><a href="#" data-section="orders"><i class="fas fa-shopping-bag"></i> Orders</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <button id="admin-logout" class="admin-btn outline full"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+    </nav>
+
+    <main class="admin-main">
+        <header class="admin-header">
+            <h1 id="page-title">Dashboard</h1>
+            <div class="admin-header-right">
+                <span id="admin-email-display"></span>
+                <div class="admin-avatar"><i class="fas fa-user-shield"></i></div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD SECTION -->
+        <section id="sec-dashboard" class="admin-section active">
+            <div class="stats-grid">
+                <div class="stat-card blue"><div class="stat-icon"><i class="fas fa-users"></i></div><div class="stat-info"><h3 id="stat-users">0</h3><p>Total Users</p></div></div>
+                <div class="stat-card green"><div class="stat-icon"><i class="fas fa-box"></i></div><div class="stat-info"><h3 id="stat-products">0</h3><p>Products</p></div></div>
+                <div class="stat-card orange"><div class="stat-icon"><i class="fas fa-shopping-bag"></i></div><div class="stat-info"><h3 id="stat-orders">0</h3><p>Orders</p></div></div>
+                <div class="stat-card purple"><div class="stat-icon"><i class="fas fa-rupee-sign"></i></div><div class="stat-info"><h3 id="stat-revenue">₹0</h3><p>Revenue</p></div></div>
+            </div>
+            <div class="dashboard-grid">
+                <div class="admin-card"><h3><i class="fas fa-user-plus"></i> Recent Users</h3><div id="recent-users" class="list-container"><p class="loading">Loading...</p></div></div>
+                <div class="admin-card"><h3><i class="fas fa-chart-pie"></i> User Breakdown</h3><div id="user-breakdown" class="breakdown-container"></div></div>
+            </div>
+        </section>
+
+        <!-- USERS SECTION -->
+        <section id="sec-users" class="admin-section">
+            <div class="section-toolbar">
+                <input type="text" id="user-search" placeholder="Search users by name or email..." class="admin-search">
+                <select id="user-filter" class="admin-select"><option value="all">All Providers</option><option value="email">Email</option><option value="google">Google</option></select>
+            </div>
+            <div class="admin-card"><div id="users-table-container"><p class="loading">Loading...</p></div></div>
+            <div class="pagination" id="users-pagination"></div>
+        </section>
+
+        <!-- PRODUCTS SECTION -->
+        <section id="sec-products" class="admin-section">
+            <div class="admin-card"><div id="products-table-container"><p class="loading">Loading...</p></div></div>
+        </section>
+
+        <!-- ORDERS SECTION -->
+        <section id="sec-orders" class="admin-section">
+            <div class="admin-card"><div id="orders-table-container"><p class="loading">Loading...</p></div></div>
+        </section>
+    </main>
+</div>
+
+<!-- USER DETAIL MODAL -->
+<div id="user-modal" class="modal-overlay" style="display:none;">
+    <div class="modal-content">
+        <button class="modal-close" id="close-modal"><i class="fas fa-times"></i></button>
+        <div id="user-modal-body"></div>
+    </div>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>

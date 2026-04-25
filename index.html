@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwasthBazaar - Medical Equipment Store</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<header>
+    <div class="top-header">
+        <div class="container">
+            <div class="top-header-content">
+                <div class="top-header-contact">
+                    <a href="tel:+911234567890"><i class="fas fa-phone-alt"></i> +91 1234567890</a>
+                    <a href="mailto:support@swasthbazaar.com"><i class="fas fa-envelope"></i> support@swasthbazaar.com</a>
+                </div>
+                <div class="top-header-links">
+                    <a href="health-tips.html"><i class="fas fa-notes-medical"></i> Health Tips</a>
+                    <a href="doctor-consultation.html"><i class="fas fa-user-md"></i> Consult Doctor</a>
+                    <a href="health-checkup.html"><i class="fas fa-heartbeat"></i> Health Checkup</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <nav>
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <img src="images/logo/logo.jpg" alt="SwasthBazaar Logo" width="40" height="40">
+                        <h1>SwasthBazaar</h1>
+                    </a>
+                </div>
+                <div class="search-bar">
+                    <form action="search-results.html" method="get">
+                        <input type="text" name="query" placeholder="Search for medical equipment...">
+                        <button type="submit"><i class="fas fa-search"></i></button>
+                    </form>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="cart.html" id="cart-link"><i class="fas fa-shopping-cart"></i><span id="cart-count">0</span></a></li>
+                    <li class="account-dropdown">
+                        <a href="javascript:void(0);" class="account-link"><i class="fas fa-user-circle"></i> My Account <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="account.html"><i class="fas fa-user"></i> Profile</a>
+                            <a href="order-history.html"><i class="fas fa-history"></i> Order History</a>
+                            <a href="wishlist.html"><i class="fas fa-heart"></i> Wishlist</a>
+                            <a href="track-order.html"><i class="fas fa-truck"></i> Track Order</a>
+                            <a href="edit-profile.html"><i class="fas fa-user-edit"></i> Edit Profile</a>
+                            <a href="return-policy.html"><i class="fas fa-undo"></i> Return Policy</a>
+                            <a href="terms.html"><i class="fas fa-file-contract"></i> Terms & Conditions</a>
+                            <a href="privacy-policy.html"><i class="fas fa-shield-alt"></i> Privacy Policy</a>
+                            <a href="help.html"><i class="fas fa-question-circle"></i> Need Help?</a>
+                            <div class="dropdown-divider"></div>
+                            <a href="login.html" class="login-btn"><i class="fas fa-sign-in-alt"></i> Login</a>
+                            <a href="signup.html" class="signup-btn"><i class="fas fa-user-plus"></i> Sign Up</a>
+                        </div>
+                    </li>
+                </ul>
+                <div class="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main>
+    <section class="hero-section">
+        <div class="hero-slider">
+            <div class="hero-slide active">
+                <div class="hero-content">
+                    <h1>Quality Medical Equipment for Everyone</h1>
+                    <p>Trusted by healthcare professionals and home users alike</p>
+                    <div class="hero-buttons">
+                        <a href="#products" class="cta-button primary">Shop Now <i class="fas fa-arrow-right"></i></a>
+                        <a href="health-checkup.html" class="cta-button secondary">Book Health Checkup</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="images/products/Medical Equipment.jpeg" alt="Medical Equipment">
+                </div>
+            </div>
+            <div class="hero-slide">
+                <div class="hero-content">
+                    <h1>Home Healthcare Solutions</h1>
+                    <p>Professional medical equipment for home care and monitoring</p>
+                    <div class="hero-buttons">
+                        <a href="#home-care" class="cta-button primary">Explore Home Care <i class="fas fa-arrow-right"></i></a>
+                        <a href="doctor-consultation.html" class="cta-button secondary">Consult a Doctor</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="images/products/Home Healthcare service.jpg" alt="Home Healthcare">
+                </div>
+            </div>
+            <div class="hero-slide">
+                <div class="hero-content">
+                    <h1>Fast Delivery Within 24 Hours</h1>
+                    <p>Get essential medical equipment delivered to your doorstep quickly</p>
+                    <div class="hero-buttons">
+                        <a href="#fast-delivery" class="cta-button primary">View Fast Delivery Items <i class="fas fa-arrow-right"></i></a>
+                        <a href="bulk-order.html" class="cta-button secondary">Bulk Orders</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="images/products/Fast Delivery.jpeg" alt="Fast Delivery">
+                </div>
+            </div>
+        </div>
+        <div class="hero-controls">
+            <button class="hero-prev"><i class="fas fa-chevron-left"></i></button>
+            <div class="hero-dots">
+                <span class="hero-dot active"></span>
+                <span class="hero-dot"></span>
+                <span class="hero-dot"></span>
+            </div>
+            <button class="hero-next"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </section>
+
+    <section class="features-section">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>24-Hour Delivery</h3>
+                        <p>Fast delivery on essential items</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Certified Products</h3>
+                        <p>ISO & CE certified equipment</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Doctor Consultation</h3>
+                        <p>Expert medical advice available</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Health Checkups</h3>
+                        <p>Comprehensive health services</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Browse Categories</h2>
+                <p>Find the right equipment for your healthcare needs</p>
+            </div>
+            <div class="categories-grid">
+                <div class="category-card" data-category="diagnostic">
+                    <div class="category-icon"><i class="fas fa-stethoscope"></i></div>
+                    <h3>Diagnostic</h3>
+                    <p>Essential tools for accurate diagnosis</p>
+                    <a href="categories.html#diagnostic" class="category-link">View Products</a>
+                </div>
+                <div class="category-card" data-category="monitoring">
+                    <div class="category-icon"><i class="fas fa-heartbeat"></i></div>
+                    <h3>Monitoring</h3>
+                    <p>Devices for continuous health monitoring</p>
+                    <a href="categories.html#monitoring" class="category-link">View Products</a>
+                </div>
+                <div class="category-card" data-category="emergency">
+                    <div class="category-icon"><i class="fas fa-first-aid"></i></div>
+                    <h3>Emergency</h3>
+                    <p>Critical care and emergency equipment</p>
+                    <a href="categories.html#emergency" class="category-link">View Products</a>
+                </div>
+                <div class="category-card" data-category="mobility">
+                    <div class="category-icon"><i class="fas fa-wheelchair"></i></div>
+                    <h3>Mobility</h3>
+                    <p>Aids for improved mobility and independence</p>
+                    <a href="categories.html#mobility" class="category-link">View Products</a>
+                </div>
+                <div class="category-card" data-category="surgical">
+                    <div class="category-icon"><i class="fas fa-procedures"></i></div>
+                    <h3>Surgical</h3>
+                    <p>Professional surgical instruments and supplies</p>
+                    <a href="categories.html#surgical" class="category-link">View Products</a>
+                </div>
+                <div class="category-card" data-category="respiratory">
+                    <div class="category-icon"><i class="fas fa-lungs"></i></div>
+                    <h3>Respiratory</h3>
+                    <p>Equipment for respiratory care and therapy</p>
+                    <a href="categories.html#respiratory" class="category-link">View Products</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="products" class="products-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Featured Products</h2>
+                <p>High-quality medical equipment for professionals and home users</p>
+            </div>
+            <div class="filter-bar">
+                <div class="filter-options">
+                    <button class="filter-button active" data-category="all">All</button>
+                    <button class="filter-button" data-category="diagnostic">Diagnostic</button>
+                    <button class="filter-button" data-category="monitoring">Monitoring</button>
+                    <button class="filter-button" data-category="emergency">Emergency</button>
+                    <button class="filter-button" data-category="mobility">Mobility</button>
+                    <button class="filter-button" data-category="surgical">Surgical</button>
+                    <button class="filter-button" data-category="respiratory">Respiratory</button>
+                </div>
+                <div class="sort-options">
+                    <select id="sort-select">
+                        <option value="featured">Featured</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="rating">Highest Rated</option>
+                    </select>
+                </div>
+            </div>
+            <div class="product-grid">
+                <!-- Medical Equipment Products -->
+                <div class="product-item" data-category="diagnostic">
+                    <span class="product-badge">New</span>
+                    <button class="wishlist-button"><i class="far fa-heart"></i></button>
+                    <img src="images/products/Digital Stethoscope.jpg" alt="Digital Stethoscope">
+                    <h3>Digital Stethoscope with Bluetooth</h3>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span>(42)</span>
+                    </div>
+                    <p class="product-description">Advanced digital stethoscope with Bluetooth connectivity for recording and sharing heart and lung sounds.</p>
+                    <div class="product-price">
+                        <span class="price discounted">₹12,500</span>
+                        <span class="discounted-price">₹9,999</span>
+                    </div>
+                    <p class="seller">Seller: MedTech Solutions</p>
+                    <a href="#" class="button add-to-cart-btn"><i class="fas fa-shopping-cart"></i> Add to Cart</a>
+                </div>
+                
+                <div class="product-item" data-category="monitoring">
+                    <button class="wishlist-button"><i class="far fa-heart"></i></button>
+                    <img src="images/products/Digital Blood Pressure Monitor.jpg" alt="Blood Pressure Monitor">
+                    <h3>Automatic Blood Pressure Monitor</h3>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span>(78)</span>
+                    </div>
+                    <p class="product-description">Fully automatic digital blood pressure monitor with irregular heartbeat detection and memory function.</p>
+                    <div class="product-price">
+                        <span class="price">₹2,499</span>
+                    </div>
+                    <p class="seller">Seller: HealthCare Devices</p>
+                    <a href="#" class="button add-to-cart-btn"><i class="fas fa-shopping-cart"></i> Add to Cart</a>
+                </div>
+                
+                <div class="product-item" data-category="monitoring">
+                    <span class="product-badge bestseller">Bestseller</span>
+                    <button class="wishlist-button"><i class="far fa-heart"></i></button>
+                    <img src="images/products/Pulse Oximeter.jpg" alt="Pulse Oximeter">
+                    <h3>Fingertip Pulse Oximeter</h3>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span>(125)</span>
+                    </div>
+                    <p class="product-description">Portable fingertip pulse oximeter for measuring blood oxygen saturation levels and pulse rate.</p>
+                    <div class="product-price">
+                        <span class="price discounted">₹1,999</span>
+                        <span class="discounted-price">₹1,499</span>
+                    </div>
+                    <p class="seller">Seller: SwasthBazaar</p>
+                    <a href="#" class="button add-to-cart-btn"><i class="fas fa-shopping-cart"></i> Add to Cart</a>
+                </div>
+                
+                <div class="product-item" data-category="diagnostic">
+                    <button class="wishlist-button"><i class="far fa-heart"></i></button>
+                    <img src="images/products/Gulcometer.jpg" alt="Glucometer">
+                    <h3>Smart Glucometer Kit</h3>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                        <span>(56)</span>
+                    </div>
+                    <p class="product-description">Complete blood glucose monitoring system with smartphone connectivity and test strips.</p>
+                    <div class="product-price">
+                        <span class="price">₹2,999</span>
+                    </div>
+                    <p class="seller">Seller: DiabCare</p>
+                    <a href="#" class="button add-to-cart-btn"><i class="fas fa-shopping-cart"></i> Add to Cart</a>
+                </div>
+                
+                <div class="product-item" data-category="emergency">
+                    <button class="wishlist-button"><i class="far fa-heart"></i></button>
+                    <img src="images/products/firstaid kit.jpeg" alt="First Aid Kit">
+                    <h3>Professional First Aid Kit</h3>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span>(92)</span>
+                    </div>
+                    <p class="product-description">Comprehensive first aid kit with 150+ items for emergency medical situations at home or workplace.</p>
+                    <div class="product-price">
+                        <span class="price discounted">₹3,500</span>
+                        <span class="discounted-price">₹2,799</span>
+                    </div>
+                    <p class="seller">Seller: SafetyFirst</p>
+                    <a href="#" class="button add-to-cart-btn"><i class="fas fa-shopping-cart"></i> Add to Cart</a>
+                </div>
+                
+                <div class="product-item" data-category="mobility">
+                    <button class="wishlist-button"><i class="far fa-heart"></i></button>
+                    <img src="images/products/Wheelchair.jpg" alt="Wheelchair">
+                    <h3>Lightweight Foldable Wheelchair</h3>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                        <span>(47)</span>
+                    </div>
+                    <p class="product-description">Portable and durable wheelchair with quick-release wheels and adjustable footrests.</p>
+                    <div class="product-price">
+                        <span class="price">₹8,999</span>
+                    </div>
+                    <p class="seller">Seller: MobilityPlus</p>
+                    <a href="#" class="button add-to-cart-btn"><i class="fas fa-shopping-cart"></i> Add to Cart</a>
+                </div>
+                
+                <div class="product-item" data-category="respiratory">
+                    <span class="product-badge popular">Popular</span>
+                    <button class="wishlist-button"><i class="far fa-heart"></i></button>
+                    <img src="images/products/Nebulizer.jpg" alt="Nebulizer">
+                    <h3>Portable Mesh Nebulizer</h3>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span>(83)</span>
+                    </div>
+                    <p class="product-description">Silent operation mesh nebulizer for effective medication delivery, rechargeable with USB.</p>
+                    <div class="product-price">
+                        <span class="price discounted">₹4,500</span>
+                        <span class="discounted-price">₹3,299</span>
+                    </div>
+                    <p class="seller">Seller: RespiCare</p>
+                    <a href="#" class="button add-to-cart-btn"><i class="fas fa-shopping-cart"></i> Add to Cart</a>
+                </div>
+                
+                <div class="product-item" data-category="surgical">
+                    <button class="wishlist-button"><i class="far fa-heart"></i></button>
+                    <img src="images/products/surgical kit.jpeg" alt="Surgical Kit">
+                    <h3>Professional Surgical Instrument Kit</h3>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span>(36)</span>
+                    </div>
+                    <p class="product-description">High-quality stainless steel surgical instruments in a sterilizable case for medical professionals.</p>
+                    <div class="product-price">
+                        <span class="price">₹12,999</span>
+                    </div>
+                    <p class="seller">Seller: SurgicalPro</p>
+                    <a href="#" class="button add-to-cart-btn"><i class="fas fa-shopping-cart"></i> Add to Cart</a>
+                </div>
+            </div>
+            <div class="view-all-container">
+                <a href="products.html" class="view-all-btn">View All Products <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <section id="fast-delivery" class="deals-section">
+        <div class="container">
+            <div class="deals-banner">
+                <div class="deals-content">
+                    <h2>Fast Delivery</h2>
+                    <h3>Essential Medical Equipment Delivered Within 24 Hours</h3>
+                    <p>Get critical medical supplies when you need them most</p>
+                    <a href="fast-delivery.html" class="button">Shop Fast Delivery Items <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="deals-timer">
+                    <div class="timer-item">
+                        <span class="timer-value" id="days">00</span>
+                        <span class="timer-label">Days</span>
+                    </div>
+                    <div class="timer-item">
+                        <span class="timer-value" id="hours">24</span>
+                        <span class="timer-label">Hours</span>
+                    </div>
+                    <div class="timer-item">
+                        <span class="timer-value" id="minutes">00</span>
+                        <span class="timer-label">Mins</span>
+                    </div>
+                    <div class="timer-item">
+                        <span class="timer-value" id="seconds">00</span>
+                        <span class="timer-label">Secs</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Services</h2>
+                <p>Comprehensive healthcare solutions for your well-being</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-truck"></i></div>
+                    <h3>Fast Delivery</h3>
+                    <p>Get your medical equipment delivered quickly and safely to your doorstep within 24 hours.</p>
+                    <a href="fast-delivery.html" class="service-link">Learn More</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-user-md"></i></div>
+                    <h3>Doctor Consultation</h3>
+                    <p>Get advice from healthcare professionals on choosing the right equipment and managing your health.</p>
+                    <a href="doctor-consultation.html" class="service-link">Book Consultation</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-clipboard-check"></i></div>
+                    <h3>Health Checkups</h3>
+                    <p>Regular health checkups at home or at our partner clinics for preventive healthcare.</p>
+                    <a href="health-checkup.html" class="service-link">Book Checkup</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-tools"></i></div>
+                    <h3>Equipment Maintenance</h3>
+                    <p>Regular maintenance and repair services for your medical equipment to ensure optimal performance.</p>
+                    <a href="maintenance.html" class="service-link">Schedule Service</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>What Our Customers Say</h2>
+                <p>Trusted by healthcare professionals and individuals across the country</p>
+            </div>
+            <div class="testimonials-slider">
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"The digital blood pressure monitor I purchased from SwasthBazaar is accurate and easy to use. The delivery was prompt and the customer service was excellent."</p>
+                    <div class="testimonial-author">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50'%3E%3Ccircle cx='25' cy='25' r='25' fill='%230077BE'/%3E%3Ctext x='25' y='32' text-anchor='middle' fill='white' font-size='20' font-family='Arial'%3ER%3C/text%3E%3C/svg%3E" alt="Rajesh Kumar">
+                        <div>
+                            <h4>Rajesh Kumar</h4>
+                            <p>Delhi</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="testimonial-text">"I've been buying medical supplies from SwasthBazaar for my clinic for over a year now. Their products are reliable and the prices are competitive."</p>
+                    <div class="testimonial-author">
+                        <img src="images/Dr. Priya Sharma.jpeg" alt="Dr. Priya Sharma">
+                        <div>
+                            <h4>Dr. Priya Sharma</h4>
+                            <p>Mumbai</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"The wheelchair I ordered for my father is of excellent quality. It's comfortable and easy to maneuver. Thank you SwasthBazaar for making our lives easier."</p>
+                    <div class="testimonial-author">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50'%3E%3Ccircle cx='25' cy='25' r='25' fill='%2300A3E0'/%3E%3Ctext x='25' y='32' text-anchor='middle' fill='white' font-size='20' font-family='Arial'%3EA%3C/text%3E%3C/svg%3E" alt="Anita Desai">
+                        <div>
+                            <h4>Anita Desai</h4>
+                            <p>Bangalore</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-controls">
+                <button class="testimonial-prev"><i class="fas fa-chevron-left"></i></button>
+                <div class="testimonial-dots">
+                    <span class="testimonial-dot active"></span>
+                    <span class="testimonial-dot"></span>
+                    <span class="testimonial-dot"></span>
+                </div>
+                <button class="testimonial-next"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <section class="brands-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Trusted Brands</h2>
+                <p>We partner with leading medical equipment manufacturers</p>
+            </div>
+            <div class="brands-slider">
+                <div class="brand-item">
+                    <img src="images/products/MedTech.jpeg" alt="MedTech">
+                </div>
+                <div class="brand-item">
+                    <img src="images/products/Healthcare.jpg" alt="HealthCare">
+                </div>
+                <div class="brand-item">
+                    <img src="images/products/Diabcare.jpeg" alt="DiabCare">
+                </div>
+                <div class="brand-item">
+                    <img src="images/products/Repicare.png" alt="RespiCare">
+                </div>
+                <div class="brand-item">
+                    <img src="images/products/MobilityPlus.jpeg" alt="MobilityPlus">
+                </div>
+                <div class="brand-item">
+                    <img src="images/products/SurgicalPro.jpeg" alt="SurgicalPro">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-content">
+                <div class="newsletter-text">
+                    <h2>Subscribe to Our Newsletter</h2>
+                    <p>Stay updated with the latest products, health tips, and exclusive offers</p>
+                </div>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit" class="button">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>About SwasthBazaar</h3>
+                <p>Your trusted source for high-quality medical equipment with fast delivery and expert support.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="categories.html">Categories</a></li>
+                    <li><a href="doctor-consultation.html">Doctor Consultation</a></li>
+                    <li><a href="health-checkup.html">Health Checkup</a></li>
+                    <li><a href="fast-delivery.html">Fast Delivery</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Customer Service</h3>
+                <ul>
+                    <li><a href="account.html">My Account</a></li>
+                    <li><a href="order-history.html">Order History</a></li>
+                    <li><a href="track-order.html">Track Order</a></li>
+                    <li><a href="wishlist.html">Wishlist</a></li>
+                    <li><a href="return-policy.html">Return Policy</a></li>
+                    <li><a href="terms.html">Terms & Conditions</a></li>
+                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="help.html">Need Help?</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Medical Plaza, New Delhi, India</p>
+                <p><i class="fas fa-phone"></i> +91 1234567890</p>
+                <p><i class="fas fa-envelope"></i> support@swasthbazaar.com</p>
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-amex"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                    <i class="fas fa-wallet"></i>
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+                <p class="secure-payment">
+                    <i class="fas fa-lock"></i> 100% Secure Payments
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 SwasthBazaar. All rights reserved.</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

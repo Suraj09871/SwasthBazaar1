@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Order - SwasthBazaar</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .track-order-section {
+            padding: 40px 0;
+        }
+        
+        .track-order-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .track-order-form {
+            background-color: var(--color-surface);
+            border-radius: var(--border-radius-md);
+            box-shadow: var(--box-shadow-sm);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .track-order-form h2 {
+            margin-bottom: 20px;
+            color: var(--color-primary-dark);
+            font-family: var(--font-heading);
+        }
+        
+        .track-order-form p {
+            margin-bottom: 20px;
+            color: var(--color-text-light);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius-sm);
+            font-size: 1rem;
+            transition: all var(--transition-speed) ease;
+        }
+        
+        .form-group input:focus {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 2px rgba(0, 119, 190, 0.1);
+            outline: none;
+        }
+        
+        .track-button {
+            background-color: var(--color-primary);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius-sm);
+            padding: 12px 25px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--transition-speed) ease;
+        }
+        
+        .track-button:hover {
+            background-color: var(--color-primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--box-shadow-sm);
+        }
+        
+        .order-tracking {
+            background-color: var(--color-surface);
+            border-radius: var(--border-radius-md);
+            box-shadow: var(--box-shadow-sm);
+            padding: 30px;
+            display: none;
+        }
+        
+        .order-tracking.active {
+            display: block;
+        }
+        
+        .order-info {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--color-border);
+        }
+        
+        .order-info-item {
+            margin-bottom: 15px;
+            min-width: 200px;
+        }
+        
+        .order-info-item h4 {
+            margin: 0 0 5px;
+            color: var(--color-text-light);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .order-info-item p {
+            margin: 0;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .tracking-status {
+            margin-bottom: 30px;
+        }
+        
+        .tracking-status h3 {
+            margin-bottom: 20px;
+            font-family: var(--font-heading);
+            color: var(--color-primary-dark);
+        }
+        
+        .tracking-timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .tracking-timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 7px;
+            width: 2px;
+            height: 100%;
+            background-color: var(--color-border);
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-bottom: 25px;
+        }
+        
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+        
+        .timeline-point {
+            position: absolute;
+            left: -30px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: var(--color-surface);
+            border: 2px solid var(--color-border);
+            z-index: 1;
+        }
+        
+        .timeline-item.completed .timeline-point {
+            background-color: var(--color-success);
+            border-color: var(--color-success);
+        }
+        
+        .timeline-item.active .timeline-point {
+            background-color: var(--color-primary);
+            border-color: var(--color-primary);
+        }
+        
+        .timeline-content {
+            padding-left: 10px;
+        }
+        
+        .timeline-content h4 {
+            margin: 0 0 5px;
+            font-weight: 600;
+        }
+        
+        .timeline-item.completed h4 {
+            color: var(--color-success);
+        }
+        
+        .timeline-item.active h4 {
+            color: var(--color-primary);
+        }
+        
+        .timeline-content p {
+            margin: 0 0 5px;
+            color: var(--color-text);
+        }
+        
+        .timeline-content .time {
+            font-size: 0.85rem;
+            color: var(--color-text-light);
+        }
+        
+        .order-items {
+            margin-top: 30px;
+        }
+        
+        .order-items h3 {
+            margin-bottom: 20px;
+            font-family: var(--font-heading);
+            color: var(--color-primary-dark);
+        }
+        
+        .order-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius-sm);
+            margin-bottom: 15px;
+        }
+        
+        .order-item-image {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            margin-right: 15px;
+        }
+        
+        .order-item-details {
+            flex: 1;
+        }
+        
+        .order-item-title {
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        
+        .order-item-meta {
+            display: flex;
+            color: var(--color-text-light);
+            font-size: 0.9rem;
+        }
+        
+        .order-item-meta span {
+            margin-right: 15px;
+        }
+        
+        .order-item-price {
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+        
+        .delivery-address {
+            margin-top: 30px;
+        }
+        
+        .delivery-address h3 {
+            margin-bottom: 15px;
+            font-family: var(--font-heading);
+            color: var(--color-primary-dark);
+        }
+        
+        .address-card {
+            padding: 15px;
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius-sm);
+        }
+        
+        .address-card p {
+            margin: 5px 0;
+        }
+        
+        .tracking-actions {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+        }
+        
+        .tracking-actions .button {
+            padding: 10px 20px;
+        }
+        
+        .tracking-map {
+            margin-top: 30px;
+            height: 300px;
+            background-color: #f5f5f5;
+            border-radius: var(--border-radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-text-light);
+        }
+        
+        .live-tracking {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            color: var(--color-success);
+            font-weight: 500;
+        }
+        
+        .live-tracking .pulse {
+            width: 10px;
+            height: 10px;
+            background-color: var(--color-success);
+            border-radius: 50%;
+            margin-right: 10px;
+            position: relative;
+        }
+        
+        .live-tracking .pulse::before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid var(--color-success);
+            top: -7px;
+            left: -7px;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            50% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(1.2);
+                opacity: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .order-info {
+                flex-direction: column;
+            }
+            
+            .tracking-actions {
+                flex-direction: column;
+            }
+            
+            .tracking-actions .button {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="top-header">
+        <div class="container">
+            <div class="top-header-content">
+                <div class="top-header-contact">
+                    <a href="tel:+911234567890"><i class="fas fa-phone-alt"></i> +91 1234567890</a>
+                    <a href="mailto:support@swasthbazaar.com"><i class="fas fa-envelope"></i> support@swasthbazaar.com</a>
+                </div>
+                <div class="top-header-links">
+                    <a href="health-tips.html"><i class="fas fa-notes-medical"></i> Health Tips</a>
+                    <a href="doctor-consultation.html"><i class="fas fa-user-md"></i> Consult Doctor</a>
+                    <a href="health-checkup.html"><i class="fas fa-heartbeat"></i> Health Checkup</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <nav>
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <img src="images/logo/logo.jpg" alt="SwasthBazaar Logo" width="40" height="40">
+            <h1>SwasthBazaar</h1>
+                </div>
+                <div class="search-bar">
+                    <form action="search-results.html" method="get">
+                        <input type="text" name="query" placeholder="Search for medical equipment...">
+                        <button type="submit"><i class="fas fa-search"></i></button>
+                    </form>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="cart.html" id="cart-link"><i class="fas fa-shopping-cart"></i><span id="cart-count">0</span></a></li>
+                    <li class="account-dropdown">
+                        <a href="javascript:void(0);" class="account-link"><i class="fas fa-user-circle"></i> My Account <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="account.html"><i class="fas fa-user"></i> Profile</a>
+                            <a href="order-history.html"><i class="fas fa-history"></i> Order History</a>
+                            <a href="wishlist.html"><i class="fas fa-heart"></i> Wishlist</a>
+                            <a href="track-order.html" class="active"><i class="fas fa-truck"></i> Track Order</a>
+                            <a href="edit-profile.html"><i class="fas fa-user-edit"></i> Edit Profile</a>
+                            <a href="return-policy.html"><i class="fas fa-undo"></i> Return Policy</a>
+                            <a href="terms.html"><i class="fas fa-file-contract"></i> Terms & Conditions</a>
+                            <a href="privacy-policy.html"><i class="fas fa-shield-alt"></i> Privacy Policy</a>
+                            <a href="help.html"><i class="fas fa-question-circle"></i> Need Help?</a>
+                            <div class="dropdown-divider"></div>
+                            <a href="login.html" class="login-btn"><i class="fas fa-sign-in-alt"></i> Login</a>
+                            <a href="signup.html" class="signup-btn"><i class="fas fa-user-plus"></i> Sign Up</a>
+                        </div>
+                    </li>
+                </ul>
+                <div class="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main>
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> / <span>Track Order</span>
+        </div>
+        
+        <section class="track-order-section">
+            <div class="track-order-container">
+                <div class="track-order-form">
+                    <h2>Track Your Order</h2>
+                    <p>Enter your order ID and email address to track your order status.</p>
+                    
+                    <form id="track-order-form">
+                        <div class="form-group">
+                            <label for="order-id">Order ID</label>
+                            <input type="text" id="order-id" name="order-id" placeholder="e.g. SB12345" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+                        </div>
+                        
+                        <button type="submit" class="track-button">Track Order</button>
+                    </form>
+                </div>
+                
+                <div class="order-tracking" id="order-tracking">
+                    <div class="live-tracking">
+                        <div class="pulse"></div>
+                        <span>Live Tracking</span>
+                    </div>
+                    
+                    <div class="order-info">
+                        <div class="order-info-item">
+                            <h4>Order ID</h4>
+                            <p id="tracking-order-id">SB12345</p>
+                        </div>
+                        
+                        <div class="order-info-item">
+                            <h4>Order Date</h4>
+                            <p id="tracking-order-date">May 10, 2023</p>
+                        </div>
+                        
+                        <div class="order-info-item">
+                            <h4>Estimated Delivery</h4>
+                            <p id="tracking-delivery-date">May 12, 2023</p>
+                        </div>
+                        
+                        <div class="order-info-item">
+                            <h4>Status</h4>
+                            <p id="tracking-status">In Transit</p>
+                        </div>
+                    </div>
+                    
+                    <div class="tracking-status">
+                        <h3>Shipment Progress</h3>
+                        
+                        <div class="tracking-timeline">
+                            <div class="timeline-item completed">
+                                <div class="timeline-point"></div>
+                                <div class="timeline-content">
+                                    <h4>Order Placed</h4>
+                                    <p>Your order has been placed successfully</p>
+                                    <span class="time">May 10, 2023 - 10:30 AM</span>
+                                </div>
+                            </div>
+                            
+                            <div class="timeline-item completed">
+                                <div class="timeline-point"></div>
+                                <div class="timeline-content">
+                                    <h4>Order Processed</h4>
+                                    <p>Your order has been processed and is being prepared for shipment</p>
+                                    <span class="time">May 10, 2023 - 2:45 PM</span>
+                                </div>
+                            </div>
+                            
+                            <div class="timeline-item completed">
+                                <div class="timeline-point"></div>
+                                <div class="timeline-content">
+                                    <h4>Order Shipped</h4>
+                                    <p>Your order has been shipped and is on its way</p>
+                                    <span class="time">May 11, 2023 - 9:15 AM</span>
+                                </div>
+                            </div>
+                            
+                            <div class="timeline-item active">
+                                <div class="timeline-point"></div>
+                                <div class="timeline-content">
+                                    <h4>In Transit</h4>
+                                    <p>Your order is currently in transit to your location</p>
+                                    <span class="time">May 11, 2023 - 3:30 PM</span>
+                                </div>
+                            </div>
+                            
+                            <div class="timeline-item">
+                                <div class="timeline-point"></div>
+                                <div class="timeline-content">
+                                    <h4>Out for Delivery</h4>
+                                    <p>Your order is out for delivery and will be delivered today</p>
+                                    <span class="time">Expected: May 12, 2023</span>
+                                </div>
+                            </div>
+                            
+                            <div class="timeline-item">
+                                <div class="timeline-point"></div>
+                                <div class="timeline-content">
+                                    <h4>Delivered</h4>
+                                    <p>Your order has been delivered successfully</p>
+                                    <span class="time">Expected: May 12, 2023</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tracking-map">
+                        <p>Live tracking map will be displayed here</p>
+                    </div>
+                    
+                    <div class="order-items">
+                        <h3>Order Items</h3>
+                        
+                        <div class="order-item">
+                            <img src="/placeholder.svg?height=80&width=80&text=BP+Monitor" alt="Blood Pressure Monitor" class="order-item-image">
+                            <div class="order-item-details">
+                                <h4 class="order-item-title">Automatic Blood Pressure Monitor</h4>
+                                <div class="order-item-meta">
+                                    <span>Qty: 1</span>
+                                    <span>Seller: HealthCare Devices</span>
+                                </div>
+                            </div>
+                            <div class="order-item-price">₹2,499</div>
+                        </div>
+                        
+                        <div class="order-item">
+                            <img src="/placeholder.svg?height=80&width=80&text=Pulse+Oximeter" alt="Pulse Oximeter" class="order-item-image">
+                            <div class="order-item-details">
+                                <h4 class="order-item-title">Fingertip Pulse Oximeter</h4>
+                                <div class="order-item-meta">
+                                    <span>Qty: 1</span>
+                                    <span>Seller: SwasthBazaar</span>
+                                </div>
+                            </div>
+                            <div class="order-item-price">₹1,499</div>
+                        </div>
+                    </div>
+                    
+                    <div class="delivery-address">
+                        <h3>Delivery Address</h3>
+                        
+                        <div class="address-card">
+                            <p><strong>Rajesh Kumar</strong></p>
+                            <p>123 Main Street, Apartment 4B</p>
+                            <p>New Delhi, Delhi 110001</p>
+                            <p>India</p>
+                            <p>Phone: +91 9876543210</p>
+                        </div>
+                    </div>
+                    
+                    <div class="tracking-actions">
+                        <a href="order-details.html?id=SB12345" class="button">View Order Details</a>
+                        <a href="#" class="button-outline" id="contact-support">Contact Support</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer>
+    <div class="footer-container">
+        <div class="footer-section">
+            <h3>About SwasthBazaar</h3>
+            <p>Your trusted source for high-quality medical equipment with fast delivery and expert support.</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="doctor-consultation.html">Doctor Consultation</a></li>
+                <li><a href="health-checkup.html">Health Checkup</a></li>
+                <li><a href="fast-delivery.html">Fast Delivery</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h3>Customer Service</h3>
+            <ul>
+                <li><a href="account.html">My Account</a></li>
+                <li><a href="order-history.html">Order History</a></li>
+                <li><a href="track-order.html">Track Order</a></li>
+                <li><a href="wishlist.html">Wishlist</a></li>
+                <li><a href="return-policy.html">Return Policy</a></li>
+                <li><a href="terms.html">Terms & Conditions</a></li>
+                <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                <li><a href="help.html">Need Help?</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h3>Contact Us</h3>
+            <p><i class="fas fa-map-marker-alt"></i> 123 Medical Plaza, New Delhi, India</p>
+            <p><i class="fas fa-phone"></i> +91 1234567890</p>
+            <p><i class="fas fa-envelope"></i> support@swasthbazaar.com</p>
+            <div class="payment-methods">
+                <i class="fab fa-cc-visa"></i>
+                <i class="fab fa-cc-mastercard"></i>
+                <i class="fab fa-cc-amex"></i>
+                <i class="fab fa-cc-paypal"></i>
+                <i class="fas fa-wallet"></i>
+                <i class="fas fa-money-bill-wave"></i>
+            </div>
+            <p class="secure-payment">
+                <i class="fas fa-lock"></i> 100% Secure Payments
+            </p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2023 SwasthBazaar. All rights reserved.</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const trackOrderForm = document.getElementById('track-order-form');
+        const orderTracking = document.getElementById('order-tracking');
+        const trackingOrderId = document.getElementById('tracking-order-id');
+        const contactSupport = document.getElementById('contact-support');
+        
+        // Track order form submission
+        if (trackOrderForm) {
+            trackOrderForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const orderId = document.getElementById('order-id').value;
+                const email = document.getElementById('email').value;
+                
+                // In a real implementation, this would make an API call to fetch order details
+                // For demo purposes, we'll just show the tracking information
+                
+                if (orderId && email) {
+                    // Update order ID in tracking section
+                    if (trackingOrderId) {
+                        trackingOrderId.textContent = orderId;
+                    }
+                    
+                    // Show tracking information
+                    if (orderTracking) {
+                        orderTracking.classList.add('active');
+                        
+                        // Scroll to tracking information
+                        orderTracking.scrollIntoView({ behavior: 'smooth' });
+                    }
+                    
+                    // Simulate real-time updates
+                    startRealTimeUpdates();
+                }
+            });
+        }
+        
+        // Contact support button
+        if (contactSupport) {
+            contactSupport.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('Our customer support team will contact you shortly regarding your order.');
+            });
+        }
+        
+        // Function to simulate real-time updates
+        function startRealTimeUpdates() {
+            // This is a simulation of real-time updates
+            // In a real implementation, this would use WebSockets or polling to get updates
+            
+            const timelineItems = document.querySelectorAll('.timeline-item');
+            const trackingStatus = document.getElementById('tracking-status');
+            
+            // Simulate progress updates every few seconds
+            let currentStep = 3; // Start at "In Transit" (index 3)
+            
+            const updateInterval = setInterval(() => {
+                // Move to next step if not at the end
+                if (currentStep < timelineItems.length - 1) {
+                    // Update previous step
+                    timelineItems[currentStep].classList.remove('active');
+                    timelineItems[currentStep].classList.add('completed');
+                    
+                    // Move to next step
+                    currentStep++;
+                    
+                    // Update current step
+                    timelineItems[currentStep].classList.add('active');
+                    
+                    // Update status text
+                    if (trackingStatus) {
+                        trackingStatus.textContent = timelineItems[currentStep].querySelector('h4').textContent;
+                    }
+                    
+                    // If reached "Delivered", stop updates
+                    if (currentStep === timelineItems.length - 1) {
+                        clearInterval(updateInterval);
+                        
+                        // Show delivery notification
+                        showNotification('Your order has been delivered successfully!');
+                    }
+                }
+            }, 10000); // Update every 10 seconds
+            
+            // For demo purposes, we'll clear the interval after a short time
+            setTimeout(() => {
+                clearInterval(updateInterval);
+            }, 30000); // Stop after 30 seconds
+        }
+        
+        // Function to show notification
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.textContent = message;
+            
+            // Style the notification
+            notification.style.position = 'fixed';
+            notification.style.bottom = '20px';
+            notification.style.right = '20px';
+            notification.style.backgroundColor = 'var(--color-success)';
+            notification.style.color = 'white';
+            notification.style.padding = '15px 20px';
+            notification.style.borderRadius = 'var(--border-radius-sm)';
+            notification.style.boxShadow = 'var(--box-shadow-md)';
+            notification.style.zIndex = '1000';
+            notification.style.opacity = '0';
+            notification.style.transform = 'translateY(20px)';
+            notification.style.transition = 'opacity 0.3s, transform 0.3s';
+            
+            document.body.appendChild(notification);
+            
+            // Show notification
+            setTimeout(() => {
+                notification.style.opacity = '1';
+                notification.style.transform = 'translateY(0)';
+            }, 10);
+            
+            // Hide and remove notification after 5 seconds
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                notification.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 5000);
+        }
+    });
+</script>
+</body>
+</html>

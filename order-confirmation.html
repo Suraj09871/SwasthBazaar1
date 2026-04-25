@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Confirmation - SwasthBazaar</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+    <div class="top-header">
+        <div class="container top-header-content">
+            <div class="top-header-contact">
+                <a href="tel:+911234567890"><i class="fas fa-phone-alt"></i> +91 1234567890</a>
+                <a href="mailto:support@swasthbazaar.com"><i class="fas fa-envelope"></i> support@swasthbazaar.com</a>
+            </div>
+            <div class="top-header-links">
+                <a href="health-tips.html"><i class="fas fa-clipboard-list"></i> Health Tips</a>
+                <a href="doctor-consultation.html"><i class="fas fa-user-md"></i> Consult Doctor</a>
+                <a href="health-checkup.html"><i class="fas fa-heartbeat"></i> Health Checkup</a>
+            </div>
+        </div>
+    </div>
+    <nav>
+        <div class="container">
+            <div class="nav-content">
+                <a href="index.html" class="logo" style="text-decoration: none;">
+                    <div class="logo-icon">
+                        <i class="fas fa-plus-circle"></i>
+                    </div>
+                    <h1>SwasthBazaar</h1>
+                </a>
+                
+                <div class="search-bar">
+                    <input type="text" placeholder="Search for medical equipment...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#products">Products</a></li>
+                    <li>
+                        <a href="cart.html" id="cart-link" class="cart-icon-wrapper">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span id="cart-count" class="cart-count-badge">0</span>
+                        </a>
+                    </li>
+                    <li class="account-dropdown">
+                        <a href="account.html"><i class="fas fa-user-circle"></i> My Account <i class="fas fa-chevron-down text-sm"></i></a>
+                    </li>
+                </ul>
+                <div class="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main>
+    <section class="order-confirmation-section" style="padding: 60px 0; background-color: var(--color-background);">
+        <div class="container">
+            <div style="max-width: 800px; margin: 0 auto; background: white; border-radius: var(--border-radius-lg); box-shadow: var(--box-shadow-md); padding: 40px; text-align: center;">
+                
+                <div style="width: 80px; height: 80px; background: #e8f5e9; color: #2e7d32; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; margin: 0 auto 20px;">
+                    <i class="fas fa-check"></i>
+                </div>
+                
+                <h2 style="color: var(--color-text); margin-bottom: 10px;">Order Placed Successfully!</h2>
+                <p style="color: #666; font-size: 1.1rem; margin-bottom: 30px;">Thank you for your purchase. We've received your order and are processing it now.</p>
+                
+                <div class="order-details-box" style="background: var(--color-background); border-radius: var(--border-radius-sm); padding: 25px; margin-bottom: 40px; text-align: left; border: 1px solid var(--color-border);">
+                    <h3 style="margin-top: 0; margin-bottom: 15px; border-bottom: 1px solid var(--color-border); padding-bottom: 10px;">Order Information</h3>
+                    <p style="margin-bottom: 8px;"><strong>Order Number:</strong> <span id="display-order-id" style="color: var(--color-primary); font-weight: 600;">Loading...</span></p>
+                    <p style="margin-bottom: 8px;"><strong>Date:</strong> <span id="display-order-date">Just now</span></p>
+                    <p style="margin-bottom: 0;">We'll send a confirmation email with order details and tracking info.</p>
+                </div>
+
+                <div class="order-next-steps" style="text-align: left; margin-bottom: 40px;">
+                    <h3 style="margin-bottom: 20px;">What Happens Next?</h3>
+                    <div class="next-steps-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                        <div class="next-step-card" style="padding: 20px; background: white; border: 1px solid var(--color-border); border-radius: var(--border-radius-sm); text-align: center;">
+                            <div class="step-icon" style="font-size: 2rem; color: var(--color-primary); margin-bottom: 15px;"><i class="fas fa-box-open"></i></div>
+                            <h4 style="margin-bottom: 10px;">Order Processing</h4>
+                            <p style="font-size: 0.9rem; color: #666; margin: 0;">We're preparing your order for shipment.</p>
+                        </div>
+                        <div class="next-step-card" style="padding: 20px; background: white; border: 1px solid var(--color-border); border-radius: var(--border-radius-sm); text-align: center;">
+                            <div class="step-icon" style="font-size: 2rem; color: var(--color-primary); margin-bottom: 15px;"><i class="fas fa-truck"></i></div>
+                            <h4 style="margin-bottom: 10px;">Shipping</h4>
+                            <p style="font-size: 0.9rem; color: #666; margin: 0;">Order will be shipped within 24-48 hours.</p>
+                        </div>
+                        <div class="next-step-card" style="padding: 20px; background: white; border: 1px solid var(--color-border); border-radius: var(--border-radius-sm); text-align: center;">
+                            <div class="step-icon" style="font-size: 2rem; color: var(--color-primary); margin-bottom: 15px;"><i class="fas fa-home"></i></div>
+                            <h4 style="margin-bottom: 10px;">Delivery</h4>
+                            <p style="font-size: 0.9rem; color: #666; margin: 0;">Delivered safely to your doorstep.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="display: flex; gap: 15px; justify-content: center;">
+                    <a href="order-history.html" class="btn btn-primary" style="padding: 12px 25px; border-radius: var(--border-radius-sm); text-decoration: none; color: white; background: var(--color-primary); font-weight: 500;">View Order History</a>
+                    <a href="index.html" class="btn btn-outline" style="padding: 12px 25px; border-radius: var(--border-radius-sm); text-decoration: none; color: var(--color-primary); border: 1px solid var(--color-primary); font-weight: 500;">Continue Shopping</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>About SwasthBazaar</h3>
+                <p>Your trusted source for high-quality medical equipment with fast delivery and expert support.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#products">Products</a></li>
+                    <li><a href="categories.html">Categories</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Customer Service</h3>
+                <ul>
+                    <li><a href="order-history.html">Order History</a></li>
+                    <li><a href="help.html">Need Help?</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-phone"></i> +91 1234567890</p>
+                <p><i class="fas fa-envelope"></i> support@swasthbazaar.com</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async function() {
+    // Attempt to fetch the latest order to display its ID
+    const token = localStorage.getItem('token');
+    const orderIdSpan = document.getElementById('display-order-id');
+    
+    if (token) {
+        try {
+            const response = await fetch('/api/orders', {
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            if (response.ok) {
+                const data = await response.json();
+                if (data.orders && data.orders.length > 0) {
+                    const latestOrder = data.orders[0]; // Assuming sorted desc
+                    orderIdSpan.textContent = latestOrder.orderNumber;
+                } else {
+                    orderIdSpan.textContent = "SB" + Math.floor(Math.random() * 100000000);
+                }
+            } else {
+                orderIdSpan.textContent = "SB" + Math.floor(Math.random() * 100000000);
+            }
+        } catch (e) {
+            orderIdSpan.textContent = "SB" + Math.floor(Math.random() * 100000000);
+        }
+    } else {
+        orderIdSpan.textContent = "SB" + Math.floor(Math.random() * 100000000);
+    }
+});
+</script>
+</body>
+</html>

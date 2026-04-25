@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order History - SwasthBazaar</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+<header>
+    <nav>
+        <div class="logo">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="40" height="40" rx="8" fill="#0077BE"/>
+                <path d="M20 8C13.373 8 8 13.373 8 20C8 26.627 13.373 32 20 32C26.627 32 32 26.627 32 20C32 13.373 26.627 8 20 8ZM25 21H21V25H19V21H15V19H19V15H21V19H25V21Z" fill="white"/>
+            </svg>
+            <h1>SwasthBazaar</h1>
+        </div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#products">Products</a></li>
+            <li><a href="cart.html" id="cart-link"><i class="fas fa-shopping-cart"></i><span id="cart-count">0</span></a></li>
+            <li><a href="account.html">My Account</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <section class="order-history-section">
+        <h2>Your Order History</h2>
+        <div class="order-history-container">
+            <div class="order-filters">
+                <select id="order-filter">
+                    <option value="all">All Orders</option>
+                    <option value="last30">Last 30 Days</option>
+                    <option value="last6months">Last 6 Months</option>
+                </select>
+                <div class="search-box">
+                    <input type="text" id="order-search" placeholder="Search orders...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+            <div class="orders-list">
+                <!-- Orders will be dynamically inserted here -->
+            </div>
+            <div class="no-orders-message" style="display: none;">
+                <img src="/placeholder.svg?height=200&width=200&text=No+Orders" alt="No Orders">
+                <h3>You haven't placed any orders yet!</h3>
+                <p>Browse our products and place your first order.</p>
+                <a href="index.html#products" class="cta-button">Shop Now</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="footer-container">
+        <div class="footer-section">
+            <h3>About SwasthBazaar</h3>
+            <p>Your trusted source for high-quality medical equipment with fast delivery and expert support.</p>
+        </div>
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#products">Products</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="doctor-consultation.html">Doctor Consultation</a></li>
+                <li><a href="health-checkup.html">Health Checkup</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h3>Customer Service</h3>
+            <ul>
+                <li><a href="order-history.html">Order History</a></li>
+                <li><a href="return-policy.html">Return Policy</a></li>
+                <li><a href="terms.html">Terms & Conditions</a></li>
+                <li><a href="help.html">Need Help?</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h3>Contact Us</h3>
+            <p><i class="fas fa-phone"></i> +91 1234567890</p>
+            <p><i class="fas fa-envelope"></i> support@medequipstore.com</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2023 SwasthBazaar. All rights reserved.</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async function() {
+    const ordersList = document.querySelector('.orders-list');
+    const noOrdersMsg = document.querySelector('.no-orders-message');
+    const token = localStorage.getItem('token');
+    
+    if (!token) {
+        window.location.href = 'login.html';
+        return;
+    }
+
+    try {
+        const response = await fetch('/api/orders', {
+            headers: {
+                'Authorization': `Bearer ${token}`
+            }
+        });
+        
+        if (response.ok) {
+            const data = await response.json();
+            const orders = data.orders;
+            
+            if (orders.length === 0) {
+                noOrdersMsg.style.display = 'block';
+            } else {
+                noOrdersMsg.style.display = 'none';
+                
+                // Group items into summary logic
+                ordersList.innerHTML = orders.map(order => {
+                    const firstItem = order.items[0];
+                    const moreItems = order.items.length > 1 ? ` + ${order.items.length - 1} more item(s)` : '';
+                    const date = new Date(order.createdAt).toLocaleDateString('en-IN', {
+                        year: 'numeric', month: 'short', day: 'numeric'
+                    });
+                    
+                    return `
+                    <div class="order-card" style="border: 1px solid var(--color-border); border-radius: var(--border-radius-sm); padding: 20px; margin-bottom: 20px; background: white; box-shadow: var(--box-shadow-sm);">
+                        <div class="order-header" style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--color-border); padding-bottom: 15px; margin-bottom: 15px; flex-wrap: wrap; gap: 10px;">
+                            <div>
+                                <p style="font-size: 0.9rem; color: #666; margin: 0;">Order Placed</p>
+                                <h4 style="margin: 5px 0 0;">${date}</h4>
+                            </div>
+                            <div>
+                                <p style="font-size: 0.9rem; color: #666; margin: 0;">Total</p>
+                                <h4 style="margin: 5px 0 0;">₹${order.total.toLocaleString('en-IN')}</h4>
+                            </div>
+                            <div>
+                                <p style="font-size: 0.9rem; color: #666; margin: 0;">Order #</p>
+                                <h4 style="margin: 5px 0 0;">${order.orderNumber}</h4>
+                            </div>
+                            <div>
+                                <span class="status-badge" style="background: #e1f5fe; color: #0288d1; padding: 5px 10px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; text-transform: uppercase;">${order.status}</span>
+                            </div>
+                        </div>
+                        <div class="order-body" style="display: flex; gap: 20px; align-items: center;">
+                            <img src="${firstItem.image || 'images/products/Medical Equipment.jpeg'}" alt="Product" style="width: 80px; height: 80px; object-fit: contain; border: 1px solid var(--color-border); border-radius: var(--border-radius-sm); padding: 5px;">
+                            <div style="flex: 1;">
+                                <h3 style="margin: 0 0 5px; font-size: 1.1rem;">${firstItem.name}</h3>
+                                <p style="margin: 0; color: #666; font-size: 0.95rem;">Qty: ${firstItem.quantity} ${moreItems}</p>
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 10px;">
+                                <button class="btn btn-outline" style="padding: 8px 15px; border: 1px solid var(--color-primary); color: var(--color-primary); background: transparent; border-radius: 4px; cursor: pointer; transition: 0.2s;">Track Order</button>
+                                <button class="btn btn-primary" style="padding: 8px 15px; border: none; color: white; background: var(--color-primary); border-radius: 4px; cursor: pointer; transition: 0.2s;">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                    `;
+                }).join('');
+            }
+        } else {
+            if(response.status === 401) {
+                window.location.href = 'login.html';
+            } else {
+                throw new Error('Failed to fetch orders');
+            }
+        }
+    } catch (err) {
+        console.error(err);
+        ordersList.innerHTML = '<p style="color: red; text-align: center;">Unable to load order history. Backend may be offline.</p>';
+    }
+});
+</script>
+</body>
+</html>

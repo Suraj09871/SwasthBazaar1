@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - SwasthBazaar | Medical Equipment Store</title>
+    <meta name="description" content="Review items in your SwasthBazaar shopping cart. Quality medical equipment with fast delivery.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<header>
+    <div class="top-header">
+        <div class="container">
+            <div class="top-header-content">
+                <div class="top-header-contact">
+                    <a href="tel:+911234567890"><i class="fas fa-phone-alt"></i> +91 1234567890</a>
+                    <a href="mailto:support@swasthbazaar.com"><i class="fas fa-envelope"></i> support@swasthbazaar.com</a>
+                </div>
+                <div class="top-header-links">
+                    <a href="health-tips.html"><i class="fas fa-notes-medical"></i> Health Tips</a>
+                    <a href="doctor-consultation.html"><i class="fas fa-user-md"></i> Consult Doctor</a>
+                    <a href="health-checkup.html"><i class="fas fa-heartbeat"></i> Health Checkup</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <nav>
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <img src="images/logo/logo.jpg" alt="SwasthBazaar Logo" width="40" height="40">
+                        <h1>SwasthBazaar</h1>
+                    </a>
+                </div>
+                <div class="search-bar">
+                    <form action="index.html" method="get">
+                        <input type="text" name="query" placeholder="Search for medical equipment...">
+                        <button type="submit"><i class="fas fa-search"></i></button>
+                    </form>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#products">Products</a></li>
+                    <li><a href="cart.html" id="cart-link" class="active"><i class="fas fa-shopping-cart"></i><span id="cart-count">0</span></a></li>
+                    <li class="account-dropdown">
+                        <a href="javascript:void(0);" class="account-link"><i class="fas fa-user-circle"></i> My Account <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="account.html"><i class="fas fa-user"></i> Profile</a>
+                            <a href="order-history.html"><i class="fas fa-history"></i> Order History</a>
+                            <a href="wishlist.html"><i class="fas fa-heart"></i> Wishlist</a>
+                            <a href="track-order.html"><i class="fas fa-truck"></i> Track Order</a>
+                            <a href="help.html"><i class="fas fa-question-circle"></i> Need Help?</a>
+                            <div class="dropdown-divider"></div>
+                            <a href="login.html" class="login-btn"><i class="fas fa-sign-in-alt"></i> Login</a>
+                            <a href="signup.html" class="signup-btn"><i class="fas fa-user-plus"></i> Sign Up</a>
+                        </div>
+                    </li>
+                </ul>
+                <div class="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main>
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> / <span>Shopping Cart</span>
+        </div>
+
+        <section class="cart-section">
+            <div class="cart-container" id="cart-main">
+                <!-- Cart items and summary will be rendered dynamically by cart.js -->
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>About SwasthBazaar</h3>
+                <p>Your trusted source for high-quality medical equipment with fast delivery and expert support.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#products">Products</a></li>
+                    <li><a href="categories.html">Categories</a></li>
+                    <li><a href="doctor-consultation.html">Doctor Consultation</a></li>
+                    <li><a href="health-checkup.html">Health Checkup</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Customer Service</h3>
+                <ul>
+                    <li><a href="account.html">My Account</a></li>
+                    <li><a href="order-history.html">Order History</a></li>
+                    <li><a href="track-order.html">Track Order</a></li>
+                    <li><a href="wishlist.html">Wishlist</a></li>
+                    <li><a href="return-policy.html">Return Policy</a></li>
+                    <li><a href="terms.html">Terms & Conditions</a></li>
+                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="help.html">Need Help?</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Medical Plaza, New Delhi, India</p>
+                <p><i class="fas fa-phone"></i> +91 1234567890</p>
+                <p><i class="fas fa-envelope"></i> support@swasthbazaar.com</p>
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-amex"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                    <i class="fas fa-wallet"></i>
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+                <p class="secure-payment">
+                    <i class="fas fa-lock"></i> 100% Secure Payments
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 SwasthBazaar. All rights reserved.</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+<script src="cart.js"></script>
+</body>
+</html>

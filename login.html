@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | SwasthBazaar - Medical Equipment Store</title>
+    <meta name="description" content="Sign in to your SwasthBazaar account.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0066cc;
+            --primary-dark: #004d99;
+            --primary-light: #e8f3ff;
+            --accent: #00d2ff;
+            --success: #10b981;
+            --error: #ef4444;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --surface: #ffffff;
+            --bg: #f8fafc;
+            --radius: 16px;
+            --shadow: 0 20px 60px rgba(0,0,0,0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            min-height: 100vh;
+            display: flex;
+        }
+
+        /* LEFT HERO PANEL */
+        .auth-hero {
+            flex: 1;
+            background: linear-gradient(145deg, #0055b3 0%, #0066cc 40%, #00aaee 70%, #00d2ff 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-hero::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 400px;
+            height: 400px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 50%;
+        }
+
+        .auth-hero::after {
+            content: '';
+            position: absolute;
+            bottom: -80px;
+            left: -80px;
+            width: 300px;
+            height: 300px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+        }
+
+        .hero-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-logo-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .hero-logo-text {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: white;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-content {
+            text-align: center;
+            color: white;
+            position: relative;
+            z-index: 1;
+            max-width: 380px;
+        }
+
+        .hero-content h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .hero-content p {
+            font-size: 1.05rem;
+            opacity: 0.85;
+            line-height: 1.7;
+            margin-bottom: 40px;
+        }
+
+        .hero-features {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            text-align: left;
+        }
+
+        .hero-feature {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: white;
+        }
+
+        .hero-feature-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1rem;
+        }
+
+        .hero-feature-text strong { display: block; font-size: 0.95rem; font-weight: 600; }
+        .hero-feature-text span { font-size: 0.82rem; opacity: 0.75; }
+
+        /* RIGHT FORM PANEL */
+        .auth-form-panel {
+            width: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 50px;
+            background: var(--surface);
+            overflow-y: auto;
+        }
+
+        .auth-form-wrapper {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .auth-form-header {
+            margin-bottom: 36px;
+        }
+
+        .auth-form-header h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .auth-form-header p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .auth-form-header p a {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        /* SOCIAL BUTTONS */
+        .social-buttons { display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 13px 20px;
+            border-radius: 12px;
+            border: 1.5px solid var(--border);
+            background: var(--surface);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            width: 100%;
+        }
+
+        .social-btn:hover {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            transform: translateY(-1px);
+        }
+
+        .social-btn .btn-icon { width: 20px; height: 20px; }
+
+        /* DIVIDER */
+        .auth-divider {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 28px;
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+        .auth-divider::before, .auth-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        /* FORM FIELDS */
+        .form-field { margin-bottom: 20px; }
+        .form-field label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+        .input-wrapper { position: relative; }
+        .input-wrapper i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+            font-size: 0.9rem;
+            pointer-events: none;
+        }
+        .input-wrapper .eye-icon {
+            left: auto;
+            right: 16px;
+            pointer-events: all;
+            cursor: pointer;
+        }
+        .form-field input {
+            width: 100%;
+            padding: 13px 16px 13px 44px;
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            transition: all 0.2s ease;
+            outline: none;
+        }
+        .form-field input:focus {
+            border-color: var(--primary);
+            background: var(--surface);
+            box-shadow: 0 0 0 4px rgba(0,102,204,0.08);
+        }
+        .form-field input.error-input { border-color: var(--error); box-shadow: 0 0 0 4px rgba(239,68,68,0.08); }
+        .field-error { color: var(--error); font-size: 0.8rem; margin-top: 6px; display: none; }
+        .field-error.show { display: block; }
+
+        /* OPTIONS ROW */
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            font-size: 0.875rem;
+        }
+        .remember-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+        .remember-label input[type="checkbox"] { accent-color: var(--primary); width: 16px; height: 16px; }
+        .forgot-link { color: var(--primary); font-weight: 600; text-decoration: none; font-size: 0.875rem; }
+        .forgot-link:hover { text-decoration: underline; }
+
+        /* SUBMIT BUTTON */
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            font-family: 'Outfit', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .submit-btn:hover::before { opacity: 1; }
+        .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0,102,204,0.35); }
+        .submit-btn:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+        .submit-btn span { position: relative; z-index: 1; }
+
+        /* ALERT MESSAGES */
+        .auth-alert {
+            padding: 14px 16px;
+            border-radius: 12px;
+            font-size: 0.875rem;
+            margin-bottom: 20px;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+        .auth-alert.show { display: flex; }
+        .auth-alert.error { background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.2); color: #dc2626; }
+        .auth-alert.success { background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.2); color: #059669; }
+
+        /* MOBILE RESPONSIVE */
+        @media (max-width: 860px) {
+            .auth-hero { display: none; }
+            .auth-form-panel { width: 100%; padding: 40px 28px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- LEFT HERO -->
+    <div class="auth-hero">
+        <div class="hero-logo">
+            <div class="hero-logo-icon"><i class="fas fa-heartbeat"></i></div>
+            <div class="hero-logo-text">SwasthBazaar</div>
+        </div>
+        <div class="hero-content">
+            <h1>Your Health,<br>Our Priority</h1>
+            <p>Access premium medical equipment, expert doctor consultations, and comprehensive health checkups — all in one place.</p>
+            <div class="hero-features">
+                <div class="hero-feature">
+                    <div class="hero-feature-icon"><i class="fas fa-shield-alt"></i></div>
+                    <div class="hero-feature-text">
+                        <strong>100% Secure Platform</strong>
+                        <span>Your health data is encrypted and protected</span>
+                    </div>
+                </div>
+                <div class="hero-feature">
+                    <div class="hero-feature-icon"><i class="fas fa-truck"></i></div>
+                    <div class="hero-feature-text">
+                        <strong>Free Express Delivery</strong>
+                        <span>Get medical equipment delivered same day</span>
+                    </div>
+                </div>
+                <div class="hero-feature">
+                    <div class="hero-feature-icon"><i class="fas fa-user-md"></i></div>
+                    <div class="hero-feature-text">
+                        <strong>Expert Consultations</strong>
+                        <span>Talk to qualified doctors anytime, anywhere</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RIGHT FORM -->
+    <div class="auth-form-panel">
+        <div class="auth-form-wrapper">
+            <div class="auth-form-header">
+                <h2>Welcome back 👋</h2>
+                <p>Don't have an account? <a href="signup.html">Create one free</a></p>
+            </div>
+
+            <!-- Alerts -->
+            <div class="auth-alert error" id="auth-error">
+                <i class="fas fa-exclamation-circle"></i>
+                <span id="error-text">Invalid email or password</span>
+            </div>
+            <div class="auth-alert success" id="auth-success">
+                <i class="fas fa-check-circle"></i>
+                <span id="success-text">Login successful! Redirecting...</span>
+            </div>
+
+            <!-- Social Login -->
+            <div class="social-buttons">
+                <a href="/api/auth/google" class="social-btn" id="google-login-btn">
+                    <svg class="btn-icon" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+                    Continue with Google
+                </a>
+            </div>
+
+            <div class="auth-divider">or sign in with email</div>
+
+            <!-- Login Form -->
+            <form id="login-form" novalidate>
+                <div class="form-field">
+                    <label for="email">Email Address</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email">
+                    </div>
+                    <div class="field-error" id="email-error">Please enter a valid email address</div>
+                </div>
+
+                <div class="form-field">
+                    <label for="password">Password</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" name="password" placeholder="Enter your password" required autocomplete="current-password">
+                        <i class="fas fa-eye eye-icon" id="toggle-password"></i>
+                    </div>
+                    <div class="field-error" id="password-error">Password is required</div>
+                </div>
+
+                <div class="form-options">
+                    <label class="remember-label">
+                        <input type="checkbox" id="remember-me">
+                        Remember me
+                    </label>
+                    <a href="#" class="forgot-link">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="submit-btn" id="login-btn">
+                    <span>Sign In</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // If already logged in, redirect
+        if (localStorage.getItem('token') && localStorage.getItem('user')) {
+            window.location.href = 'account.html';
+            return;
+        }
+
+        const form = document.getElementById('login-form');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const loginBtn = document.getElementById('login-btn');
+        const authError = document.getElementById('auth-error');
+        const authSuccess = document.getElementById('auth-success');
+
+        // Toggle password visibility
+        document.getElementById('toggle-password').addEventListener('click', function() {
+            const isText = passwordInput.type === 'text';
+            passwordInput.type = isText ? 'password' : 'text';
+            this.classList.toggle('fa-eye', isText);
+            this.classList.toggle('fa-eye-slash', !isText);
+        });
+
+        function showError(msg) {
+            authError.querySelector('#error-text').textContent = msg;
+            authError.classList.add('show');
+            authSuccess.classList.remove('show');
+        }
+        function showSuccess(msg) {
+            authSuccess.querySelector('#success-text').textContent = msg;
+            authSuccess.classList.add('show');
+            authError.classList.remove('show');
+        }
+        function clearAlerts() {
+            authError.classList.remove('show');
+            authSuccess.classList.remove('show');
+        }
+
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            clearAlerts();
+
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+
+            // Validate
+            let valid = true;
+            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                emailInput.classList.add('error-input');
+                document.getElementById('email-error').classList.add('show');
+                valid = false;
+            } else {
+                emailInput.classList.remove('error-input');
+                document.getElementById('email-error').classList.remove('show');
+            }
+            if (!password) {
+                passwordInput.classList.add('error-input');
+                document.getElementById('password-error').classList.add('show');
+                valid = false;
+            } else {
+                passwordInput.classList.remove('error-input');
+                document.getElementById('password-error').classList.remove('show');
+            }
+            if (!valid) return;
+
+            // Submit
+            loginBtn.disabled = true;
+            loginBtn.innerHTML = '<span><i class="fas fa-spinner fa-spin"></i> Signing In...</span>';
+
+            try {
+                const response = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    showSuccess(`Welcome back, ${data.user.firstName}! Redirecting...`);
+                    setTimeout(() => window.location.href = 'account.html', 1200);
+                } else {
+                    showError(data.message || 'Invalid email or password. Please try again.');
+                    loginBtn.disabled = false;
+                    loginBtn.innerHTML = '<span>Sign In</span><i class="fas fa-arrow-right"></i>';
+                }
+            } catch (err) {
+                showError('Connection error. Please check your internet and try again.');
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = '<span>Sign In</span><i class="fas fa-arrow-right"></i>';
+            }
+        });
+    });
+    </script>
+</body>
+</html>

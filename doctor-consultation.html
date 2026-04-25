@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Consultation - SwasthBazaar</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<header>
+    <div class="top-header">
+        <div class="container">
+            <div class="top-header-content">
+                <div class="top-header-contact">
+                    <a href="tel:+911234567890"><i class="fas fa-phone-alt"></i> +91 1234567890</a>
+                    <a href="mailto:support@swasthbazaar.com"><i class="fas fa-envelope"></i> support@swasthbazaar.com</a>
+                </div>
+                <div class="top-header-links">
+                    <a href="health-tips.html"><i class="fas fa-notes-medical"></i> Health Tips</a>
+                    <a href="doctor-consultation.html"><i class="fas fa-user-md"></i> Consult Doctor</a>
+                    <a href="health-checkup.html"><i class="fas fa-heartbeat"></i> Health Checkup</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <nav>
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <img src="images/logo/logo.jpg" alt="SwasthBazaar Logo" width="40" height="40">
+            <h1>SwasthBazaar</h1>
+                    
+                </div>
+                <div class="search-bar">
+                    <form action="search-results.html" method="get">
+                        <input type="text" name="query" placeholder="Search for medical equipment...">
+                        <button type="submit"><i class="fas fa-search"></i></button>
+                    </form>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="cart.html" id="cart-link"><i class="fas fa-shopping-cart"></i><span id="cart-count">0</span></a></li>
+                    <li class="account-dropdown">
+                        <a href="javascript:void(0);" class="account-link"><i class="fas fa-user-circle"></i> My Account <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="account.html"><i class="fas fa-user"></i> Profile</a>
+                            <a href="order-history.html"><i class="fas fa-history"></i> Order History</a>
+                            <a href="wishlist.html"><i class="fas fa-heart"></i> Wishlist</a>
+                            <a href="track-order.html"><i class="fas fa-truck"></i> Track Order</a>
+                            <a href="edit-profile.html"><i class="fas fa-user-edit"></i> Edit Profile</a>
+                            <a href="return-policy.html"><i class="fas fa-undo"></i> Return Policy</a>
+                            <a href="terms.html"><i class="fas fa-file-contract"></i> Terms & Conditions</a>
+                            <a href="privacy-policy.html"><i class="fas fa-shield-alt"></i> Privacy Policy</a>
+                            <a href="help.html"><i class="fas fa-question-circle"></i> Need Help?</a>
+                            <div class="dropdown-divider"></div>
+                            <a href="login.html" class="login-btn"><i class="fas fa-sign-in-alt"></i> Login</a>
+                            <a href="signup.html" class="signup-btn"><i class="fas fa-user-plus"></i> Sign Up</a>
+                        </div>
+                    </li>
+                </ul>
+                <div class="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main>
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> / <span>Doctor Consultation</span>
+        </div>
+        
+        <section class="consultation-section">
+            <div class="consultation-banner">
+                <div class="consultation-content">
+                    <h2>Expert Doctor Consultation</h2>
+                    <p>Get professional medical advice from experienced doctors from the comfort of your home. Our doctors are available 24/7 for video, audio, and chat consultations.</p>
+                    <a href="#book-consultation" class="cta-button primary">Book Consultation Now</a>
+                </div>
+                <div class="consultation-image">
+                    <img src="images/products/dr. consultant.jpg" alt="Doctor Consultation">
+                </div>
+            </div>
+            
+            <div class="consultation-features">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Video Consultation</h3>
+                        <p>Face-to-face consultation with doctors through secure video calls</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>24/7 Availability</h3>
+                        <p>Doctors available round the clock for emergency consultations</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Experienced Doctors</h3>
+                        <p>Consult with experienced and qualified medical professionals</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-medical"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Digital Prescriptions</h3>
+                        <p>Get digital prescriptions and medical advice instantly</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="consultation-types">
+                <div class="section-header">
+                    <h2>Consultation Types</h2>
+                    <p>Choose the consultation type that suits your needs</p>
+                </div>
+                
+                <div class="services-grid">
+                    <div class="service-card">
+                        <img src="images/products/Healthcare.jpg" alt="Video Consultation" style="width: 100%; height: 150px; object-fit: cover; border-radius: var(--border-radius-md); margin-bottom: 15px;">
+                        <div class="service-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <h3>Video Consultation</h3>
+                        <p>Face-to-face consultation with doctors through secure video calls</p>
+                        <div style="font-size: 1.5rem; font-weight: 600; color: var(--color-primary); margin: 15px 0;">₹499 <span style="font-size: 0.9rem; color: var(--color-text-light); font-weight: 400;">per session</span></div>
+                        <ul style="list-style: none; padding: 0; margin-bottom: 20px; text-align: left;">
+                            <li style="margin-bottom: 8px; position: relative; padding-left: 25px;"><i class="fas fa-check" style="color: var(--color-success); position: absolute; left: 0;"></i> 30-minute consultation</li>
+                            <li style="margin-bottom: 8px; position: relative; padding-left: 25px;"><i class="fas fa-check" style="color: var(--color-success); position: absolute; left: 0;"></i> Digital prescription</li>
+                            <li style="margin-bottom: 8px; position: relative; padding-left: 25px;"><i class="fas fa-check" style="color: var(--color-success); position: absolute; left: 0;"></i> Follow-up within 3 days</li>
+                            <li style="margin-bottom: 8px; position: relative; padding-left: 25px;"><i class="fas fa-check" style="color: var(--color-success); position: absolute; left: 0;"></i> Medical records access</li>
+                        </ul>
+                        <a href="#book-consultation" class="button">Book Now</a>
+                    </div>
+                    
+                    <div class="service-card">
+                        <img src="images/products/Portable Ultrasound Machine.jpg" alt="Audio Consultation" style="width: 100%; height: 150px; object-fit: cover; border-radius: var(--border-radius-md); margin-bottom: 15px;">
+                        <div class="service-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <h3>Audio Consultation</h3>
+                        <p>Consult with doctors through phone calls for medical advice</p>
+                        <div style="font-size: 1.5rem; font-weight: 600; color: var(--color-primary); margin: 15px 0;">₹399 <span style="font-size: 0.9rem; color: var(--color-text-light); font-weight: 400;">per session</span></div>
+                        <ul style="list-style: none; padding: 0; margin-bottom: 20px; text-align: left;">
+                            <li style="margin-bottom: 8px; position: relative; padding-left: 25px;"><i class="fas fa-check" style="color: var(--color-success); position: absolute; left: 0;"></i> 20-minute consultation</li>
+                            <li style="margin-bottom: 8px; position: relative; padding-left: 25px;"><i class="fas fa-check" style="color: var(--color-success); position: absolute; left: 0;"></i> Digital prescription</li>
+                            <li style="margin-bottom: 8px; position: relative; padding-left: 25px;"><i class="fas fa-check" style="color: var(--color-success); position: absolute; left: 0;"></i> Follow-up within 3 days</li>
+                            <li style="margin-bottom: 8px; position: relative; padding-left: 25px;"><i class="fas fa-check" style="color: var(--color-success); position: absolute; left: 0;"></i> Medical records access</li>
+                        </ul>
+                        <a href="#book-consultation" class="button">Book Now</a>
+                    </div>
+                    
+                    <div class="service-card">
+                        <img src="images/products/Portable ECG Monitor.jpg" alt="Chat Consultation" style="width: 100%; height: 150px; object-fit: cover; border-radius: var(--border-radius-md); margin-bottom: 15px;">
+                        <div class="service-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h3>Chat Consultation</h3>
+                        <p>Text-based consultation for non-emergency medical queries</p>
+                        <div style="font-size: 1.5rem; font-weight: 600; color: var(--color-primary); margin: 15px 0;">₹299 <span style="font-size: 0.9rem; color: var(--color-text-light); font-weight: 400;">per session</span></div>
+                        <ul style="list-style: none; padding: 0; margin-bottom: 20px; text-align: left;">
+                            <li style="margin-bottom: 8px; position: relative; padding-left: 25px;"><i class="fas fa-check" style="color: var(--color-success); position: absolute; left: 0;"></i> 24-hour chat window</li>
+                            <li style="margin-bottom: 8px; position: relative; padding-left: 25px;"><i class="fas fa-check" style="color: var(--color-success); position: absolute; left: 0;"></i> Digital prescription</li>
+                            <li style="margin-bottom: 8px; position: relative; padding-left: 25px;"><i class="fas fa-check" style="color: var(--color-success); position: absolute; left: 0;"></i> Follow-up within 3 days</li>
+                            <li style="margin-bottom: 8px; position: relative; padding-left: 25px;"><i class="fas fa-check" style="color: var(--color-success); position: absolute; left: 0;"></i> Medical records access</li>
+                        </ul>
+                        <a href="#book-consultation" class="button">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="doctors-section">
+                <div class="section-header">
+                    <h2>Our Doctors</h2>
+                    <p>Consult with experienced and qualified medical professionals</p>
+                </div>
+                
+                <div class="services-grid">
+                    <div class="service-card" style="padding-bottom: 15px;">
+                        <img src="images/products/dr-sharma.png" alt="Dr. Sharma" style="width: 100%; height: 200px; object-fit: cover; border-radius: var(--border-radius-md); margin-bottom: 15px;">
+                        <h3>Dr. Rajesh Sharma</h3>
+                        <div style="color: var(--color-primary); font-weight: 500; margin-bottom: 10px;">Cardiologist</div>
+                        <div style="margin-bottom: 10px; font-size: 0.9rem;">15+ years of experience</div>
+                        <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                            <i class="fas fa-star" style="color: var(--color-secondary);"></i>
+                            <i class="fas fa-star" style="color: var(--color-secondary);"></i>
+                            <i class="fas fa-star" style="color: var(--color-secondary);"></i>
+                            <i class="fas fa-star" style="color: var(--color-secondary);"></i>
+                            <i class="fas fa-star-half-alt" style="color: var(--color-secondary);"></i>
+                            <span style="margin-left: 5px; color: var(--color-text-light); font-size: 0.9rem;">(120 reviews)</span>
+                        </div>
+                        <div style="display: flex; gap: 10px;">
+                            <a href="#book-consultation" class="button" style="flex: 1;">Book Now</a>
+                            <a href="#" class="button-outline" style="flex: 1;">View Profile</a>
+                        </div>
+                    </div>
+                    
+                    <div class="service-card" style="padding-bottom: 15px;">
+                        <img src="images/Dr. Priya Sharma.jpeg" alt="Dr. Patel" style="width: 100%; height: 200px; object-fit: cover; border-radius: var(--border-radius-md); margin-bottom: 15px;">
+                        <h3>Dr. Priya Patel</h3>
+                        <div style="color: var(--color-primary); font-weight: 500; margin-bottom: 10px;">Pediatrician</div>
+                        <div style="margin-bottom: 10px; font-size: 0.9rem;">12+ years of experience</div>
+                        <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                            <i class="fas fa-star" style="color: var(--color-secondary);"></i>
+                            <i class="fas fa-star" style="color: var(--color-secondary);"></i>
+                            <i class="fas fa-star" style="color: var(--color-secondary);"></i>
+                            <i class="fas fa-star" style="color: var(--color-secondary);"></i>
+                            <i class="fas fa-star" style="color: var(--color-secondary);"></i>
+                            <span style="margin-left: 5px; color: var(--color-text-light); font-size: 0.9rem;">(98 reviews)</span>
+                        </div>
+                        <div style="display: flex; gap: 10px;">
+                            <a href="#book-consultation" class="button" style="flex: 1;">Book Now</a>
+                            <a href="#" class="button-outline" style="flex: 1;">View Profile</a>
+                        </div>
+                    </div>
+                    
+                    <div class="service-card" style="padding-bottom: 15px;">
+                        <img src="images/products/dr-kumar.png" alt="Dr. Kumar" style="width: 100%; height: 200px; object-fit: cover; border-radius: var(--border-radius-md); margin-bottom: 15px;">
+                        <h3>Dr. Amit Kumar</h3>
+                        <div style="color: var(--color-primary); font-weight: 500; margin-bottom: 10px;">Orthopedic Surgeon</div>
+                        <div style="margin-bottom: 10px; font-size: 0.9rem;">10+ years of experience</div>
+                        <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                            <i class="fas fa-star" style="color: var(--color-secondary);"></i>
+                            <i class="fas fa-star" style="color: var(--color-secondary);"></i>
+                            <i class="fas fa-star" style="color: var(--color-secondary);"></i>
+                            <i class="fas fa-star" style="color: var(--color-secondary);"></i>
+                            <i class="far fa-star" style="color: var(--color-secondary);"></i>
+                            <span style="margin-left: 5px; color: var(--color-text-light); font-size: 0.9rem;">(85 reviews)</span>
+                        </div>
+                        <div style="display: flex; gap: 10px;">
+                            <a href="#book-consultation" class="button" style="flex: 1;">Book Now</a>
+                            <a href="#" class="button-outline" style="flex: 1;">View Profile</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="book-consultation" class="consultation-booking" style="background-color: var(--color-surface); border-radius: var(--border-radius-lg); padding: 40px; margin-bottom: 40px; box-shadow: var(--box-shadow-md);">
+                <div style="text-align: center; margin-bottom: 30px;">
+                    <h3 style="font-size: 1.8rem; margin-bottom: 10px; color: var(--color-primary-dark);">Book a Consultation</h3>
+                    <p style="color: var(--color-text-light); max-width: 700px; margin: 0 auto;">Fill out the form below to book a consultation with our doctors</p>
+                </div>
+                
+                <form id="booking-form" class="booking-form" style="max-width: 800px; margin: 0 auto;">
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 20px;">
+                        <div style="flex: 1; min-width: 250px;">
+                            <label for="full-name" style="display: block; margin-bottom: 8px; font-weight: 500;">Full Name</label>
+                            <input type="text" id="full-name" name="full-name" required style="width: 100%; padding: 12px 15px; border: 1px solid var(--color-border); border-radius: var(--border-radius-sm); transition: all var(--transition-speed) ease;">
+                        </div>
+                        <div style="flex: 1; min-width: 250px;">
+                            <label for="phone" style="display: block; margin-bottom: 8px; font-weight: 500;">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" required style="width: 100%; padding: 12px 15px; border: 1px solid var(--color-border); border-radius: var(--border-radius-sm); transition: all var(--transition-speed) ease;">
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 20px;">
+                        <div style="flex: 1; min-width: 250px;">
+                            <label for="email" style="display: block; margin-bottom: 8px; font-weight: 500;">Email Address</label>
+                            <input type="email" id="email" name="email" required style="width: 100%; padding: 12px 15px; border: 1px solid var(--color-border); border-radius: var(--border-radius-sm); transition: all var(--transition-speed) ease;">
+                        </div>
+                        <div style="flex: 1; min-width: 250px;">
+                            <label for="age" style="display: block; margin-bottom: 8px; font-weight: 500;">Age</label>
+                            <input type="number" id="age" name="age" min="1" max="120" required style="width: 100%; padding: 12px 15px; border: 1px solid var(--color-border); border-radius: var(--border-radius-sm); transition: all var(--transition-speed) ease;">
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 20px;">
+                        <div style="flex: 1; min-width: 250px;">
+                            <label for="gender" style="display: block; margin-bottom: 8px; font-weight: 500;">Gender</label>
+                            <select id="gender" name="gender" required style="width: 100%; padding: 12px 15px; border: 1px solid var(--color-border); border-radius: var(--border-radius-sm); transition: all var(--transition-speed) ease;">
+                                <option value="">Select Gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div style="flex: 1; min-width: 250px;">
+                            <label for="consultation-type" style="display: block; margin-bottom: 8px; font-weight: 500;">Consultation Type</label>
+                            <select id="consultation-type" name="consultation-type" required style="width: 100%; padding: 12px 15px; border: 1px solid var(--color-border); border-radius: var(--border-radius-sm); transition: all var(--transition-speed) ease;">
+                                <option value="">Select Consultation Type</option>
+                                <option value="video">Video Consultation</option>
+                                <option value="audio">Audio Consultation</option>
+                                <option value="chat">Chat Consultation</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 20px;">
+                        <div style="flex: 1; min-width: 250px;">
+                            <label for="specialty" style="display: block; margin-bottom: 8px; font-weight: 500;">Doctor Specialty</label>
+                            <select id="specialty" name="specialty" required style="width: 100%; padding: 12px 15px; border: 1px solid var(--color-border); border-radius: var(--border-radius-sm); transition: all var(--transition-speed) ease;">
+                                <option value="">Select Specialty</option>
+                                <option value="general-physician">General Physician</option>
+                                <option value="cardiologist">Cardiologist</option>
+                                <option value="pediatrician">Pediatrician</option>
+                                <option value="orthopedic">Orthopedic Surgeon</option>
+                                <option value="dermatologist">Dermatologist</option>
+                                <option value="neurologist">Neurologist</option>
+                                <option value="gynecologist">Gynecologist</option>
+                                <option value="ent">ENT Specialist</option>
+                                <option value="ophthalmologist">Ophthalmologist</option>
+                                <option value="psychiatrist">Psychiatrist</option>
+                            </select>
+                        </div>
+                        <div style="flex: 1; min-width: 250px;">
+                            <label for="preferred-date" style="display: block; margin-bottom: 8px; font-weight: 500;">Preferred Date</label>
+                            <input type="date" id="preferred-date" name="preferred-date" required style="width: 100%; padding: 12px 15px; border: 1px solid var(--color-border); border-radius: var(--border-radius-sm); transition: all var(--transition-speed) ease;">
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 20px;">
+                        <div style="flex: 1; min-width: 250px;">
+                            <label for="preferred-time" style="display: block; margin-bottom: 8px; font-weight: 500;">Preferred Time</label>
+                            <select id="preferred-time" name="preferred-time" required style="width: 100%; padding: 12px 15px; border: 1px solid var(--color-border); border-radius: var(--border-radius-sm); transition: all var(--transition-speed) ease;">
+                                <option value="">Select Time</option>
+                                <option value="morning">Morning (9:00 AM - 12:00 PM)</option>
+                                <option value="afternoon">Afternoon (12:00 PM - 4:00 PM)</option>
+                                <option value="evening">Evening (4:00 PM - 8:00 PM)</option>
+                                <option value="night">Night (8:00 PM - 11:00 PM)</option>
+                            </select>
+                        </div>
+                        <div style="flex: 1; min-width: 250px;">
+                            <label for="symptoms" style="display: block; margin-bottom: 8px; font-weight: 500;">Symptoms/Concerns</label>
+                            <textarea id="symptoms" name="symptoms" rows="3" required style="width: 100%; padding: 12px 15px; border: 1px solid var(--color-border); border-radius: var(--border-radius-sm); transition: all var(--transition-speed) ease; resize: vertical;"></textarea>
+                        </div>
+                    </div>
+                    
+                    <!-- Coupon Code Section -->
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 20px;">
+                        <div style="flex: 1; min-width: 250px;">
+                            <label for="coupon-code" style="display: block; margin-bottom: 8px; font-weight: 500;">Coupon Code (if any)</label>
+                            <div style="display: flex;">
+                                <input type="text" id="coupon-code" name="coupon-code" placeholder="Enter coupon code" style="flex: 1; padding: 12px 15px; border: 1px solid var(--color-border); border-radius: var(--border-radius-sm) 0 0 var(--border-radius-sm); transition: all var(--transition-speed) ease;">
+                                <button type="button" id="apply-coupon" style="padding: 0 15px; background-color: var(--color-primary); color: white; border: none; border-radius: 0 var(--border-radius-sm) var(--border-radius-sm) 0; cursor: pointer;">Apply</button>
+                            </div>
+                            <div id="coupon-message" style="font-size: 0.85rem; margin-top: 5px; color: var(--color-success);"></div>
+                        </div>
+                        <div style="flex: 1; min-width: 250px;">
+                            <label style="display: block; margin-bottom: 8px; font-weight: 500;">Available Offers</label>
+                            <div style="font-size: 0.9rem; color: var(--color-text-light);">
+                                <div style="margin-bottom: 5px;"><i class="fas fa-tag" style="color: var(--color-primary); margin-right: 5px;"></i> Use code <strong>FIRST10</strong> for 10% off on your first consultation</div>
+                                <div style="margin-bottom: 5px;"><i class="fas fa-tag" style="color: var(--color-primary); margin-right: 5px;"></i> Use code <strong>FAMILY20</strong> for 20% off on family consultations</div>
+                                <div><i class="fas fa-tag" style="color: var(--color-primary); margin-right: 5px;"></i> Use code <strong>SENIOR15</strong> for 15% off for senior citizens</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 30px;">
+                        <button type="submit" class="button" style="padding: 15px 40px; font-size: 1.1rem;">Book Consultation</button>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="faq-section">
+                <div class="section-header">
+                    <h2>Frequently Asked Questions</h2>
+                    <p>Find answers to common questions about our doctor consultation service</p>
+                </div>
+                
+                <div style="max-width: 800px; margin: 0 auto;">
+                    <div class="faq-item" style="background-color: var(--color-surface); border-radius: var(--border-radius-md); box-shadow: var(--box-shadow-sm); margin-bottom: 15px; overflow: hidden;">
+                        <div class="faq-question" style="padding: 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: all var(--transition-speed) ease;">
+                            <h4 style="margin: 0; font-family: var(--font-heading); font-weight: 500;">How does online doctor consultation work?</h4>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer" style="padding: 0 20px; max-height: 0; overflow: hidden; transition: all var(--transition-speed) ease;">
+                            <p>Online doctor consultation works through video, audio, or chat-based communication between you and a qualified doctor. After booking a consultation, you'll receive a confirmation with a link to join the consultation at the scheduled time. During the consultation, you can discuss your symptoms, get medical advice, and receive a digital prescription if needed.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item" style="background-color: var(--color-surface); border-radius: var(--border-radius-md); box-shadow: var(--box-shadow-sm); margin-bottom: 15px; overflow: hidden;">
+                        <div class="faq-question" style="padding: 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: all var(--transition-speed) ease;">
+                            <h4 style="margin: 0; font-family: var(--font-heading); font-weight: 500;">Is online consultation as effective as in-person consultation?</h4>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer" style="padding: 0 20px; max-height: 0; overflow: hidden; transition: all var(--transition-speed) ease;">
+                            <p>Online consultations are effective for many medical conditions, especially for follow-ups, minor ailments, and chronic disease management. However, some conditions may require physical examination or diagnostic tests that can only be done in person. Our doctors will advise you if an in-person visit is necessary.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item" style="background-color: var(--color-surface); border-radius: var(--border-radius-md); box-shadow: var(--box-shadow-sm); margin-bottom: 15px; overflow: hidden;">
+                        <div class="faq-question" style="padding: 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: all var(--transition-speed) ease;">
+                            <h4 style="margin: 0; font-family: var(--font-heading); font-weight: 500;">How do I get my prescription after the consultation?</h4>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer" style="padding: 0 20px; max-height: 0; overflow: hidden; transition: all var(--transition-speed) ease;">
+                            <p>After your consultation, the doctor will send a digital prescription to your registered email address and it will also be available in your account dashboard. You can download and print this prescription to purchase medicines from any pharmacy.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item" style="background-color: var(--color-surface); border-radius: var(--border-radius-md); box-shadow: var(--box-shadow-sm); margin-bottom: 15px; overflow: hidden;">
+                        <div class="faq-question" style="padding: 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: all var(--transition-speed) ease;">
+                            <h4 style="margin: 0; font-family: var(--font-heading); font-weight: 500;">Can I reschedule or cancel my consultation?</h4>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer" style="padding: 0 20px; max-height: 0; overflow: hidden; transition: all var(--transition-speed) ease;">
+                            <p>Yes, you can reschedule or cancel your consultation up to 2 hours before the scheduled time. To do so, log in to your account, go to the 'My Consultations' section, and select the reschedule or cancel option. Cancellations made less than 2 hours before the scheduled time may be subject to a cancellation fee.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item" style="background-color: var(--color-surface); border-radius: var(--border-radius-md); box-shadow: var(--box-shadow-sm); margin-bottom: 15px; overflow: hidden;">
+                        <div class="faq-question" style="padding: 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: all var(--transition-speed) ease;">
+                            <h4 style="margin: 0; font-family: var(--font-heading); font-weight: 500;">Are the doctors qualified and experienced?</h4>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer" style="padding: 0 20px; max-height: 0; overflow: hidden; transition: all var(--transition-speed) ease;">
+                            <p>Yes, all doctors on our platform are qualified, experienced, and registered with the Medical Council of India (MCI) or respective state medical councils. We verify their credentials and experience before onboarding them to ensure you receive quality healthcare advice.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer>
+    <div class="footer-container">
+        <div class="footer-section">
+            <h3>About SwasthBazaar</h3>
+            <p>Your trusted source for high-quality medical equipment with fast delivery and expert support.</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="doctor-consultation.html">Doctor Consultation</a></li>
+                <li><a href="health-checkup.html">Health Checkup</a></li>
+                <li><a href="fast-delivery.html">Fast Delivery</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h3>Customer Service</h3>
+            <ul>
+                <li><a href="account.html">My Account</a></li>
+                <li><a href="order-history.html">Order History</a></li>
+                <li><a href="track-order.html">Track Order</a></li>
+                <li><a href="wishlist.html">Wishlist</a></li>
+                <li><a href="return-policy.html">Return Policy</a></li>
+                <li><a href="terms.html">Terms & Conditions</a></li>
+                <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                <li><a href="help.html">Need Help?</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h3>Contact Us</h3>
+            <p><i class="fas fa-map-marker-alt"></i> 123 Medical Plaza, New Delhi, India</p>
+            <p><i class="fas fa-phone"></i> +91 1234567890</p>
+            <p><i class="fas fa-envelope"></i> support@swasthbazaar.com</p>
+            <div class="payment-methods">
+                <i class="fab fa-cc-visa"></i>
+                <i class="fab fa-cc-mastercard"></i>
+                <i class="fab fa-cc-amex"></i>
+                <i class="fab fa-cc-paypal"></i>
+                <i class="fas fa-wallet"></i>
+                <i class="fas fa-money-bill-wave"></i>
+            </div>
+            <p class="secure-payment">
+                <i class="fas fa-lock"></i> 100% Secure Payments
+            </p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2023 SwasthBazaar. All rights reserved.</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // FAQ accordion functionality
+        const faqItems = document.querySelectorAll('.faq-item');
+        
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            const answer = item.querySelector('.faq-answer');
+            
+            question.addEventListener('click', function() {
+                // Toggle active class on clicked item
+                const isActive = item.classList.contains('active');
+                
+                // Close all items
+                faqItems.forEach(otherItem => {
+                    otherItem.classList.remove('active');
+                    const otherAnswer = otherItem.querySelector('.faq-answer');
+                    otherAnswer.style.maxHeight = '0';
+                    otherAnswer.style.paddingBottom = '0';
+                });
+                
+                // If the clicked item wasn't active, open it
+                if (!isActive) {
+                    item.classList.add('active');
+                    answer.style.maxHeight = answer.scrollHeight + 'px';
+                    answer.style.paddingBottom = '20px';
+                }
+            });
+        });
+        
+        // Form validation
+        const bookingForm = document.querySelector('.booking-form');
+        
+        if (bookingForm) {
+            bookingForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                // Simple validation
+                const fullName = document.getElementById('full-name').value;
+                const phone = document.getElementById('phone').value;
+                const email = document.getElementById('email').value;
+                const age = document.getElementById('age').value;
+                const gender = document.getElementById('gender').value;
+                const consultationType = document.getElementById('consultation-type').value;
+                const specialty = document.getElementById('specialty').value;
+                const preferredDate = document.getElementById('preferred-date').value;
+                const preferredTime = document.getElementById('preferred-time').value;
+                const symptoms = document.getElementById('symptoms').value;
+                
+                if (!fullName || !phone || !email || !age || !gender || !consultationType || !specialty || !preferredDate || !preferredTime || !symptoms) {
+                    alert('Please fill in all required fields');
+                    return;
+                }
+                
+                // Email validation
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    alert('Please enter a valid email address');
+                    return;
+                }
+                
+                // Phone validation
+                const phoneRegex = /^\d{10}$/;
+                if (!phoneRegex.test(phone)) {
+                    alert('Please enter a valid 10-digit phone number');
+                    return;
+                }
+                
+                // Age validation
+                if (age < 1 || age > 120) {
+                    alert('Please enter a valid age between 1 and 120');
+                    return;
+                }
+                
+                // Date validation
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                const selectedDate = new Date(preferredDate);
+                if (selectedDate < today) {
+                    alert('Please select a future date');
+                    return;
+                }
+                
+                // If all validations pass, submit the form
+                const submitBtn = bookingForm.querySelector('button[type="submit"]');
+                const originalText = submitBtn.textContent;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+                submitBtn.disabled = true;
+
+                const formData = {
+                    name: fullName,
+                    email: email,
+                    phone: phone,
+                    subject: 'Doctor Consultation Request',
+                    message: `Consultation Request:\nType: ${consultationType}\nSpecialty: ${specialty}\nDate: ${preferredDate}\nTime: ${preferredTime}\nSymptoms: ${symptoms}`
+                };
+
+                try {
+                    const response = await fetch('/api/contact', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(formData)
+                    });
+                    
+                    if (response.ok) {
+                        if (window.showNotification) {
+                            window.showNotification('Consultation booked successfully! We will confirm your appointment shortly.', 'success');
+                        } else {
+                            alert('Consultation booked successfully! We will confirm your appointment shortly.');
+                        }
+                        bookingForm.reset();
+                        document.getElementById('coupon-message').textContent = '';
+                    } else {
+                        const data = await response.json();
+                        if (window.showNotification) {
+                            window.showNotification(data.message || 'Failed to book consultation', 'error');
+                        } else {
+                            alert(data.message || 'Failed to book consultation');
+                        }
+                    }
+                } catch (err) {
+                    console.error('Booking error:', err);
+                    if (window.showNotification) {
+                        window.showNotification('Network error. Please try again later.', 'error');
+                    } else {
+                        alert('Network error. Please try again later.');
+                    }
+                } finally {
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                }
+            });
+        }
+        
+        // Coupon code functionality
+        const applyCouponBtn = document.getElementById('apply-coupon');
+        const couponInput = document.getElementById('coupon-code');
+        const couponMessage = document.getElementById('coupon-message');
+        
+        if (applyCouponBtn && couponInput && couponMessage) {
+            applyCouponBtn.addEventListener('click', function() {
+                const couponCode = couponInput.value.trim().toUpperCase();
+                
+                if (couponCode === 'FIRST10') {
+                    couponMessage.textContent = 'Coupon applied! 10% discount on your first consultation.';
+                    couponMessage.style.color = 'var(--color-success)';
+                } else if (couponCode === 'FAMILY20') {
+                    couponMessage.textContent = 'Coupon applied! 20% discount on family consultations.';
+                    couponMessage.style.color = 'var(--color-success)';
+                } else if (couponCode === 'SENIOR15') {
+                    couponMessage.textContent = 'Coupon applied! 15% discount for senior citizens.';
+                    couponMessage.style.color = 'var(--color-success)';
+                } else if (couponCode === '') {
+                    couponMessage.textContent = 'Please enter a coupon code.';
+                    couponMessage.style.color = 'var(--color-error)';
+                } else {
+                    couponMessage.textContent = 'Invalid coupon code. Please try again.';
+                    couponMessage.style.color = 'var(--color-error)';
+                }
+            });
+        }
+    });
+</script>
+</body>
+</html>

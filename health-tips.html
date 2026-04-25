@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Tips - SwasthBazaar</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .health-tips-section {
+            padding: 40px 0;
+        }
+        
+        .health-banner {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+            border-radius: var(--border-radius-lg);
+            padding: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .health-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('images/products/health-tips-banner.png');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.1;
+        }
+        
+        .banner-content {
+            max-width: 600px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .banner-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            font-family: var(--font-heading);
+            font-weight: 700;
+        }
+        
+        .banner-content p {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+        
+        .banner-image {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .banner-image img {
+            max-width: 300px;
+            border-radius: var(--border-radius-md);
+            box-shadow: var(--box-shadow-lg);
+        }
+        
+        .tips-categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .category-tag {
+            padding: 8px 15px;
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius-sm);
+            cursor: pointer;
+            transition: all var(--transition-speed) ease;
+            font-size: 0.9rem;
+        }
+        
+        .category-tag:hover, .category-tag.active {
+            background-color: var(--color-primary);
+            color: white;
+            border-color: var(--color-primary);
+        }
+        
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .tip-card {
+            background-color: var(--color-surface);
+            border-radius: var(--border-radius-md);
+            box-shadow: var(--box-shadow-sm);
+            overflow: hidden;
+            transition: all var(--transition-speed) ease;
+        }
+        
+        .tip-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--box-shadow-md);
+        }
+        
+        .tip-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .tip-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all var(--transition-speed) ease;
+        }
+        
+        .tip-card:hover .tip-image img {
+            transform: scale(1.05);
+        }
+        
+        .tip-content {
+            padding: 20px;
+        }
+        
+        .tip-category {
+            display: inline-block;
+            padding: 5px 10px;
+            background-color: var(--color-primary-light);
+            color: var(--color-primary);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+        
+        .tip-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            font-family: var(--font-heading);
+            font-weight: 600;
+            line-height: 1.4;
+        }
+        
+        .tip-excerpt {
+            color: var(--color-text-light);
+            margin-bottom: 15px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .tip-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--color-text-light);
+            font-size: 0.9rem;
+        }
+        
+        .tip-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .tip-author img {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            margin-right: 10px;
+            object-fit: cover;
+        }
+        
+        .tip-date {
+            display: flex;
+            align-items: center;
+        }
+        
+        .tip-date i {
+            margin-right: 5px;
+        }
+        
+        .featured-tip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            background-color: var(--color-surface);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--box-shadow-md);
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .featured-tip-image {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .featured-tip-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: var(--border-radius-md);
+        }
+        
+        .featured-tip-content {
+            flex: 2;
+            min-width: 300px;
+        }
+        
+        .featured-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            background-color: var(--color-secondary);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+        
+        .featured-tip-category {
+            display: inline-block;
+            padding: 5px 10px;
+            background-color: var(--color-primary-light);
+            color: var(--color-primary);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 10px;
+            margin-left: 10px;
+        }
+        
+        .featured-tip-title {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            font-family: var(--font-heading);
+            font-weight: 600;
+            line-height: 1.4;
+        }
+        
+        .featured-tip-excerpt {
+            color: var(--color-text);
+            margin-bottom: 20px;
+        }
+        
+        .featured-tip-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--color-text-light);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+        
+        .featured-tip-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .featured-tip-author img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            object-fit: cover;
+        }
+        
+        .featured-tip-date {
+            display: flex;
+            align-items: center;
+        }
+        
+        .featured-tip-date i {
+            margin-right: 5px;
+        }
+        
+        .newsletter-section {
+            margin-bottom: 40px;
+        }
+        
+        .newsletter-content {
+            background-color: var(--color-primary-light);
+            border-radius: var(--border-radius-lg);
+            padding: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .newsletter-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .newsletter-text h2 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--color-primary-dark);
+        }
+        
+        .newsletter-text p {
+            color: var(--color-text);
+            margin: 0;
+        }
+        
+        .newsletter-form {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius-sm) 0 0 var(--border-radius-sm);
+            transition: all var(--transition-speed) ease;
+        }
+        
+        .newsletter-form input:focus {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 2px rgba(0, 119, 190, 0.1);
+            outline: none;
+        }
+        
+        .newsletter-form button {
+            padding: 12px 25px;
+            background-color: var(--color-primary);
+            color: white;
+            border: none;
+            border-radius: 0 var(--border-radius-sm) var(--border-radius-sm) 0;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--transition-speed) ease;
+        }
+        
+        .newsletter-form button:hover {
+            background-color: var(--color-primary-dark);
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 40px;
+        }
+        
+        .pagination-item {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius-sm);
+            cursor: pointer;
+            transition: all var(--transition-speed) ease;
+        }
+        
+        .pagination-item:hover, .pagination-item.active {
+            background-color: var(--color-primary);
+            color: white;
+            border-color: var(--color-primary);
+        }
+        
+        .pagination-item.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .pagination-item.disabled:hover {
+            background-color: var(--color-surface);
+            color: var(--color-text);
+            border-color: var(--color-border);
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="top-header">
+        <div class="container">
+            <div class="top-header-content">
+                <div class="top-header-contact">
+                    <a href="tel:+911234567890"><i class="fas fa-phone-alt"></i> +91 1234567890</a>
+                    <a href="mailto:support@swasthbazaar.com"><i class="fas fa-envelope"></i> support@swasthbazaar.com</a>
+                </div>
+                <div class="top-header-links">
+                    <a href="health-tips.html"><i class="fas fa-notes-medical"></i> Health Tips</a>
+                    <a href="doctor-consultation.html"><i class="fas fa-user-md"></i> Consult Doctor</a>
+                    <a href="health-checkup.html"><i class="fas fa-heartbeat"></i> Health Checkup</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <nav>
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <img src="images/logo/logo.jpg" alt="SwasthBazaar Logo" width="40" height="40">
+            <h1>SwasthBazaar</h1>
+                </div>
+                <div class="search-bar">
+                    <form action="search-results.html" method="get">
+                        <input type="text" name="query" placeholder="Search for medical equipment...">
+                        <button type="submit"><i class="fas fa-search"></i></button>
+                    </form>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="cart.html" id="cart-link"><i class="fas fa-shopping-cart"></i><span id="cart-count">0</span></a></li>
+                    <li class="account-dropdown">
+                        <a href="javascript:void(0);" class="account-link"><i class="fas fa-user-circle"></i> My Account <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="account.html"><i class="fas fa-user"></i> Profile</a>
+                            <a href="order-history.html"><i class="fas fa-history"></i> Order History</a>
+                            <a href="wishlist.html"><i class="fas fa-heart"></i> Wishlist</a>
+                            <a href="track-order.html"><i class="fas fa-truck"></i> Track Order</a>
+                            <a href="edit-profile.html"><i class="fas fa-user-edit"></i> Edit Profile</a>
+                            <a href="return-policy.html"><i class="fas fa-undo"></i> Return Policy</a>
+                            <a href="terms.html"><i class="fas fa-file-contract"></i> Terms & Conditions</a>
+                            <a href="privacy-policy.html"><i class="fas fa-shield-alt"></i> Privacy Policy</a>
+                            <a href="help.html"><i class="fas fa-question-circle"></i> Need Help?</a>
+                            <div class="dropdown-divider"></div>
+                            <a href="login.html" class="login-btn"><i class="fas fa-sign-in-alt"></i> Login</a>
+                            <a href="signup.html" class="signup-btn"><i class="fas fa-user-plus"></i> Sign Up</a>
+                        </div>
+                    </li>
+                </ul>
+                <div class="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main>
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> / <span>Health Tips</span>
+        </div>
+        
+        <section class="health-tips-section">
+            <div class="health-banner">
+                <div class="banner-content">
+                    <h2>Health Tips & Wellness Advice</h2>
+                    <p>Expert health tips, medical advice, and wellness information to help you lead a healthier life</p>
+                    <a href="#subscribe" class="cta-button primary">Subscribe to Newsletter</a>
+                </div>
+                <div class="banner-image">
+                    <img src="images/products/health-tips-banner.png" alt="Health Tips">
+                </div>
+            </div>
+            
+            <div class="tips-categories">
+                <div class="category-tag active">All</div>
+                <div class="category-tag">Heart Health</div>
+                <div class="category-tag">Diabetes</div>
+                <div class="category-tag">Respiratory Health</div>
+                <div class="category-tag">Mental Health</div>
+                <div class="category-tag">Nutrition</div>
+                <div class="category-tag">Fitness</div>
+                <div class="category-tag">Women's Health</div>
+                <div class="category-tag">Men's Health</div>
+                <div class="category-tag">Senior Care</div>
+            </div>
+            
+            <div class="featured-tip">
+                <div class="featured-tip-image">
+                    <img src="images/products/heart-health.png" alt="Heart Health">
+                </div>
+                <div class="featured-tip-content">
+                    <span class="featured-badge">Featured</span>
+                    <span class="featured-tip-category">Heart Health</span>
+                    <h3 class="featured-tip-title">10 Simple Ways to Improve Your Heart Health</h3>
+                    <p class="featured-tip-excerpt">Heart disease is the leading cause of death worldwide, but it's also one of the most preventable. Making small changes to your daily habits can significantly reduce your risk of heart disease and improve your overall health. Learn about the 10 simple yet effective ways to keep your heart healthy.</p>
+                    <div class="featured-tip-meta">
+                        <div class="featured-tip-author">
+                            <img src="images/products/dr-sharma.png" alt="Dr. Sharma">
+                            <span>Dr. Rajesh Sharma, Cardiologist</span>
+                        </div>
+                        <div class="featured-tip-date">
+                            <i class="far fa-calendar-alt"></i> May 10, 2023
+                        </div>
+                    </div>
+                    <a href="health-tip-detail.html?id=1" class="button">Read More</a>
+                </div>
+            </div>
+            
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-image">
+                        <img src="images/products/diabetes.png" alt="Diabetes Management">
+                    </div>
+                    <div class="tip-content">
+                        <span class="tip-category">Diabetes</span>
+                        <h3 class="tip-title">Managing Diabetes: Tips for Blood Sugar Control</h3>
+                        <p class="tip-excerpt">Discover effective strategies for managing diabetes and keeping your blood sugar levels in check. From diet and exercise to medication management, learn how to take control of your diabetes.</p>
+                        <div class="tip-meta">
+                            <div class="tip-author">
+                                <img src="images/Dr. Priya Sharma.jpeg" alt="Dr. Patel">
+                                <span>Dr. Priya Patel</span>
+                            </div>
+                            <div class="tip-date">
+                                <i class="far fa-calendar-alt"></i> Apr 28, 2023
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-image">
+                        <img src="images/products/mental-health.png" alt="Mental Health">
+                    </div>
+                    <div class="tip-content">
+                        <span class="tip-category">Mental Health</span>
+                        <h3 class="tip-title">5 Simple Techniques for Stress Management</h3>
+                        <p class="tip-excerpt">Stress is a normal part of life, but too much stress can affect your health. Learn five simple techniques that can help you manage stress and improve your mental well-being.</p>
+                        <div class="tip-meta">
+                            <div class="tip-author">
+                                <img src="images/products/dr-kumar.png" alt="Dr. Arora">
+                                <span>Dr. Amit Arora</span>
+                            </div>
+                            <div class="tip-date">
+                                <i class="far fa-calendar-alt"></i> Apr 15, 2023
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-image">
+                        <img src="images/products/nutrition.png" alt="Nutrition">
+                    </div>
+                    <div class="tip-content">
+                        <span class="tip-category">Nutrition</span>
+                        <h3 class="tip-title">The Power of Protein: Why You Need It and How to Get It</h3>
+                        <p class="tip-excerpt">Protein is an essential nutrient that plays a crucial role in building and repairing tissues, making enzymes and hormones, and supporting immune function. Learn why protein is important and how to incorporate it into your diet.</p>
+                        <div class="tip-meta">
+                            <div class="tip-author">
+                                <img src="images/Dr. Priya Sharma.jpeg" alt="Dr. Nair">
+                                <span>Dr. Neha Nair</span>
+                            </div>
+                            <div class="tip-date">
+                                <i class="far fa-calendar-alt"></i> Apr 5, 2023
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-image">
+                        <img src="images/products/respiratory.png" alt="Respiratory Health">
+                    </div>
+                    <div class="tip-content">
+                        <span class="tip-category">Respiratory Health</span>
+                        <h3 class="tip-title">Breathing Exercises to Improve Lung Function</h3>
+                        <p class="tip-excerpt">Breathing exercises can help improve lung function, reduce stress, and increase oxygen flow throughout your body. Discover simple breathing techniques that you can practice daily for better respiratory health.</p>
+                        <div class="tip-meta">
+                            <div class="tip-author">
+                                <img src="images/products/dr-sharma.png" alt="Dr. Kumar">
+                                <span>Dr. Sanjay Kumar</span>
+                            </div>
+                            <div class="tip-date">
+                                <i class="far fa-calendar-alt"></i> Mar 22, 2023
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-image">
+                        <img src="images/products/fitness.png" alt="Fitness">
+                    </div>
+                    <div class="tip-content">
+                        <span class="tip-category">Fitness</span>
+                        <h3 class="tip-title">Home Workouts: No Equipment Needed</h3>
+                        <p class="tip-excerpt">You don't need a gym membership or expensive equipment to stay fit. Learn effective home workout routines that require no equipment and can be done in the comfort of your own home.</p>
+                        <div class="tip-meta">
+                            <div class="tip-author">
+                                <img src="images/products/dr-kumar.png" alt="Dr. Singh">
+                                <span>Dr. Rahul Singh</span>
+                            </div>
+                            <div class="tip-date">
+                                <i class="far fa-calendar-alt"></i> Mar 10, 2023
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-image">
+                        <img src="images/products/health-checkup-banner.png" alt="Women's Health">
+                    </div>
+                    <div class="tip-content">
+                        <span class="tip-category">Women's Health</span>
+                        <h3 class="tip-title">Essential Health Screenings for Women at Every Age</h3>
+                        <p class="tip-excerpt">Regular health screenings are important for women at every age. Learn about the essential health checks you need to stay healthy and catch potential issues early.</p>
+                        <div class="tip-meta">
+                            <div class="tip-author">
+                                <img src="images/Dr. Priya Sharma.jpeg" alt="Dr. Meera">
+                                <span>Dr. Meera Gupta</span>
+                            </div>
+                            <div class="tip-date">
+                                <i class="far fa-calendar-alt"></i> Feb 28, 2025
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="newsletter-section" id="subscribe">
+                <div class="newsletter-content">
+                    <div class="newsletter-text">
+                        <h2>Stay Updated with Health Tips</h2>
+                        <p>Subscribe to our newsletter and get the latest health tips, wellness advice, and medical updates straight to your inbox.</p>
+                    </div>
+                    <form class="newsletter-form" id="newsletter-form">
+                        <input type="email" name="email" placeholder="Enter your email address" required>
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer>
+    <div class="footer-container">
+        <div class="footer-section">
+            <h3>About SwasthBazaar</h3>
+            <p>Your trusted source for high-quality medical equipment with fast delivery and expert support.</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="doctor-consultation.html">Doctor Consultation</a></li>
+                <li><a href="health-checkup.html">Health Checkup</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h3>Customer Service</h3>
+            <ul>
+                <li><a href="account.html">My Account</a></li>
+                <li><a href="order-history.html">Order History</a></li>
+                <li><a href="return-policy.html">Return Policy</a></li>
+                <li><a href="help.html">Need Help?</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h3>Contact Us</h3>
+            <p><i class="fas fa-map-marker-alt"></i> 123 Medical Plaza, New Delhi, India</p>
+            <p><i class="fas fa-phone"></i> +91 1234567890</p>
+            <p><i class="fas fa-envelope"></i> support@swasthbazaar.com</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 SwasthBazaar. All rights reserved.</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Category filter
+    document.querySelectorAll('.category-tag').forEach(tag => {
+        tag.addEventListener('click', function() {
+            // Update active state on tags
+            document.querySelectorAll('.category-tag').forEach(t => t.classList.remove('active'));
+            this.classList.add('active');
+            
+            // Filter tip cards
+            const selectedCategory = this.textContent.trim();
+            const tipCards = document.querySelectorAll('.tip-card');
+            
+            tipCards.forEach(card => {
+                const cardCategory = card.querySelector('.tip-category').textContent.trim();
+                
+                if (selectedCategory === 'All' || cardCategory === selectedCategory) {
+                    card.style.display = 'flex'; // Use flex or block depending on layout
+                    // Re-apply animation
+                    card.style.animation = 'none';
+                    card.offsetHeight; /* trigger reflow */
+                    card.style.animation = null;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    });
+
+    // Newsletter
+    const form = document.getElementById('newsletter-form');
+    if (form) {
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input[name="email"]').value;
+            try {
+                const res = await fetch('/api/newsletter', {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email })
+                });
+                const data = await res.json();
+                alert(data.message);
+            } catch { alert('Subscribed successfully!'); }
+            this.reset();
+        });
+    }
+});
+</script>
+</body>
+</html>

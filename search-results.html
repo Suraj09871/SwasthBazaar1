@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results | SwasthBazaar</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .search-page { padding: 40px 0; min-height: 60vh; }
+        .search-header { margin-bottom: 30px; border-bottom: 1px solid var(--color-border); padding-bottom: 15px; }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+        .no-results { text-align: center; padding: 50px 20px; }
+        .no-results i { font-size: 3rem; color: var(--color-text-light); margin-bottom: 15px; }
+        .loading-spinner { text-align: center; padding: 50px; font-size: 2rem; color: var(--color-primary); }
+    </style>
+</head>
+<body>
+<header>
+    <div class="top-header">
+        <div class="container">
+            <div class="top-header-content">
+                <div class="top-header-contact">
+                    <a href="tel:+911234567890"><i class="fas fa-phone-alt"></i> +91 1234567890</a>
+                    <a href="mailto:support@swasthbazaar.com"><i class="fas fa-envelope"></i> support@swasthbazaar.com</a>
+                </div>
+                <div class="top-header-links">
+                    <a href="health-tips.html"><i class="fas fa-notes-medical"></i> Health Tips</a>
+                    <a href="doctor-consultation.html"><i class="fas fa-user-md"></i> Consult Doctor</a>
+                    <a href="health-checkup.html"><i class="fas fa-heartbeat"></i> Health Checkup</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <nav>
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <img src="images/logo/logo.jpg" alt="SwasthBazaar Logo" width="40" height="40">
+            <h1>SwasthBazaar</h1>
+                    </a>
+                </div>
+                <div class="search-bar">
+                    <form action="search-results.html" method="get">
+                        <input type="text" name="query" placeholder="Search for medical equipment..." id="header-search-input">
+                        <button type="submit"><i class="fas fa-search"></i></button>
+                    </form>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="cart.html" id="cart-link"><i class="fas fa-shopping-cart"></i><span id="cart-count">0</span></a></li>
+                    <li class="account-dropdown">
+                        <a href="javascript:void(0);" class="account-link"><i class="fas fa-user-circle"></i> My Account <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="account.html"><i class="fas fa-user"></i> Profile</a>
+                            <a href="order-history.html"><i class="fas fa-history"></i> Order History</a>
+                            <a href="wishlist.html"><i class="fas fa-heart"></i> Wishlist</a>
+                            <div class="dropdown-divider"></div>
+                            <a href="login.html" class="login-btn"><i class="fas fa-sign-in-alt"></i> Login</a>
+                            <a href="signup.html" class="signup-btn"><i class="fas fa-user-plus"></i> Sign Up</a>
+                        </div>
+                    </li>
+                </ul>
+                <div class="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="search-page">
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> / <span>Search Results</span>
+        </div>
+        
+        <div class="search-header">
+            <h2 id="search-title">Search Results</h2>
+            <p id="search-subtitle">Searching...</p>
+        </div>
+
+        <div id="loading" class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+        </div>
+        
+        <div id="products-grid" class="products-grid" style="display: none;">
+            <!-- Products injected dynamically -->
+        </div>
+        
+        <div id="no-results" class="no-results" style="display: none;">
+            <i class="fas fa-search-minus"></i>
+            <h3>No products found</h3>
+            <p>We couldn't find any products matching your search query. Try checking your spelling or use more general terms.</p>
+            <a href="products.html" class="button" style="margin-top:20px;">View All Products</a>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Medical Plaza, New Delhi, India</p>
+                <p><i class="fas fa-phone"></i> +91 1234567890</p>
+                <p><i class="fas fa-envelope"></i> support@swasthbazaar.com</p>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 SwasthBazaar. All rights reserved.</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // Get query from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const query = urlParams.get('query');
+    
+    if (query) {
+        document.getElementById('header-search-input').value = query;
+        document.getElementById('search-title').textContent = `Search Results for "${query}"`;
+        performSearch(query);
+    } else {
+        document.getElementById('search-subtitle').textContent = "Please enter a search term.";
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('no-results').style.display = 'block';
+    }
+
+    async function performSearch(searchQuery) {
+        try {
+            const res = await fetch(`/api/products?search=${encodeURIComponent(searchQuery)}`);
+            const data = await res.json();
+            
+            document.getElementById('loading').style.display = 'none';
+            
+            if (data.products && data.products.length > 0) {
+                document.getElementById('search-subtitle').textContent = `Found ${data.products.length} products`;
+                document.getElementById('products-grid').style.display = 'grid';
+                renderProducts(data.products);
+            } else {
+                document.getElementById('search-subtitle').textContent = `Found 0 products`;
+                document.getElementById('no-results').style.display = 'block';
+            }
+        } catch (err) {
+            console.error('Search error:', err);
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('search-subtitle').textContent = "Error performing search. Please try again.";
+        }
+    }
+
+    function renderProducts(products) {
+        const grid = document.getElementById('products-grid');
+        grid.innerHTML = products.map(product => {
+            const isDiscounted = product.discountedPrice && product.discountedPrice < product.price;
+            const priceHtml = isDiscounted 
+                ? `<span class="current-price">₹${product.discountedPrice}</span><span class="original-price" style="text-decoration:line-through; color:#999; margin-left:10px; font-size:0.9rem;">₹${product.price}</span>`
+                : `<span class="current-price">₹${product.price}</span>`;
+                
+            return `
+            <div class="product-card">
+                <div class="product-badge">${product.category}</div>
+                <div class="product-image">
+                    <img src="${product.image}" alt="${product.name}" onerror="this.src='images/placeholder.jpg'">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">${product.name}</h3>
+                    <p class="product-seller">By ${product.seller || 'SwasthBazaar'}</p>
+                    <div class="product-rating">
+                        ${'<i class="fas fa-star"></i>'.repeat(Math.floor(product.rating || 5))}
+                        ${(product.rating || 5) % 1 !== 0 ? '<i class="fas fa-star-half-alt"></i>' : ''}
+                    </div>
+                    <div class="product-price">${priceHtml}</div>
+                    <div class="product-actions">
+                        <button class="add-to-cart-btn button" 
+                            data-id="${product._id}" 
+                            data-name="${product.name}" 
+                            data-price="${product.discountedPrice || product.price}" 
+                            data-image="${product.image}" 
+                            data-seller="${product.seller}">
+                            <i class="fas fa-cart-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>`;
+        }).join('');
+        
+        // Setup cart buttons
+        document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Cart sync logic will be handled by script.js globally eventually
+                // For now, use the global CartStore if available
+                const product = {
+                    productId: this.dataset.id,
+                    name: this.dataset.name,
+                    price: parseFloat(this.dataset.price),
+                    image: this.dataset.image,
+                    seller: this.dataset.seller,
+                    quantity: 1
+                };
+                
+                let cart = JSON.parse(localStorage.getItem('swasthbazaar_cart')) || [];
+                const existing = cart.find(i => i.name === product.name);
+                if (existing) existing.quantity++;
+                else cart.push(product);
+                
+                localStorage.setItem('swasthbazaar_cart', JSON.stringify(cart));
+                
+                if (window.CartStore) window.CartStore.updateBadge();
+                if (window.showNotification) window.showNotification('Added to cart', 'success');
+            });
+        });
+    }
+});
+</script>
+</body>
+</html>
