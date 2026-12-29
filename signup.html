@@ -280,6 +280,19 @@
             authError.classList.remove('show');
         }
 
+        // Check for error parameters from OAuth callback
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('error') === 'google_failed') {
+            const reason = urlParams.get('reason') || '';
+            if (reason.includes('ENOTFOUND') || reason.includes('Mongo') || reason.includes('topology')) {
+                showError('Database error: Unable to connect to MongoDB cluster. Please verify MONGODB_URI.');
+            } else if (reason) {
+                showError('Google Sign-In failed: ' + decodeURIComponent(reason));
+            } else {
+                showError('Google Sign-In failed. Please try again or sign in with email.');
+            }
+        }
+
         form.addEventListener('submit', async function(e) {
             e.preventDefault();
             authError.classList.remove('show');
