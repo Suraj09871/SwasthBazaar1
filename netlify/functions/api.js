@@ -5,12 +5,30 @@ const session = require('express-session');
 const mongoose = require('mongoose');
 const serverless = require('serverless-http');
 
-let isConnected = false;
+let isConnecting = false;
 
 async function connectDB() {
-  if (isConnected) return;
-  await mongoose.connect(process.env.MONGODB_URI);
-  isConnected = true;
+  if (mongoose.connection.readyState === 1) {
+    return;
+  }
+  if (isConnecting) {
+    return;
+  }
+  if (!process.env.MONGODB_URI) {
+    console.warn('⚠️ MONGODB_URI environment variable is not set');
+    return;
+  }
+  try {
+    isConnecting = true;
+    await mongoose.connect(process.env.MONGODB_URI, {
+      serverSelectionTimeoutMS: 5000,
+    });
+    console.log('✅ Connected to MongoDB');
+  } catch (err) {
+    console.error('❌ MongoDB connection error:', err.message);
+  } finally {
+    isConnecting = false;
+  }
 }
 
 const passport = require('../../middleware/passport');
@@ -45,10 +63,25 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', db: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected' });
 });
 
+// Global error handling
+app.use((err, req, res, next) => {
+  console.error('API Error:', err.message || err);
+  if (req.originalUrl && req.originalUrl.includes('/api/auth/google')) {
+    return res.redirect('/login.html?error=google_failed&reason=' + encodeURIComponent(err.message || 'auth_error'));
+  }
+  res.status(500).json({
+    message: err.message || 'Internal server error'
+  });
+});
+
 const handler = serverless(app);
 
 module.exports.handler = async (event, context) => {
   context.callbackWaitsForEmptyEventLoop = false;
-  await connectDB();
+  try {
+    await connectDB();
+  } catch (err) {
+    console.error('Database connection error in handler:', err.message);
+  }
   return handler(event, context);
 };
